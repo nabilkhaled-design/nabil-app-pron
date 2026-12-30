@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D0A12">
+<meta name="description" content="A beginner American English pronunciation app. Ten words a lesson, hear it, say it, hear yourself, then one line of melody. Lesson 1: short i and long ee.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Ship or sheep · say 500 words in a clear American accent</title>
@@ -346,7 +347,7 @@ function topbar(back){
     '<div class="chip"><span class="dotlvl"></span>L1<span style="color:#5C5073">·</span><span class="xp">'+xp+' XP</span></div></div>';
 }
 function wordBlock(w,withRing){
-  var o='<div class="art react">'+ART[w.art]+'</div><div class="wordrow"><div>';
+  var o='<div class="art react" aria-hidden="true">'+ART[w.art]+'</div><div class="wordrow"><div>';
   o+='<div class="word">';
   for(var i=0;i<w.s.length;i++) o+='<span class="syl"><span class="pip'+(i===w.st?" on":"")+'"></span><span>'+w.s[i][0]+'</span></span>';
   o+='</div><div class="ipa">/'+ipa(w)+'/</div></div>';
@@ -501,7 +502,13 @@ function checkPhone(){
 app.addEventListener("click",function(e){
   var el=e.target.closest("[data-act]"); if(!el) return;
   var a=el.getAttribute("data-act");
-  if(a==="start"){ S.screen="word"; S.note=""; S.verdict=""; S.heard=""; return render(); }
+  if(a==="start"){
+    var first=-1;
+    for(var i=0;i<WORDS.length;i++){ if(S.progress.mastered.indexOf(i)===-1){ first=i; break; } }
+    S.queue=WORDS.map(function(_,k){return k;}); S.streak2=0; S.note=""; S.verdict=""; S.heard="";
+    if(first===-1){ S.screen="ear"; S.earTrial=0; return startEar(); }
+    S.pos=first; S.screen="word"; return render();
+  }
   if(a==="home"){ S.screen="home"; S.note=""; S.verdict=""; S.heard=""; return render(); }
   if(a==="hear") return speak(cw().w,0.8);
   if(a==="say") return sayIt();
