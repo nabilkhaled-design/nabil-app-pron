@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ship or sheep · a clear American accent, 500 words</title>
+<style>
+:root{
+  --ink:#251f21; --ink2:#585254; --ink4:#c0bebf; --hair:#eae9ea;
+  --teal:#73a89a; --red:#ed313e; --page:#ffffff; --sand:#f4efec;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--sand)}
+body{font-family:var(--sans);color:var(--ink);font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+.sheet{max-width:560px;margin:0 auto;background:var(--page);min-height:100vh;padding:26px 22px 44px}
+h1{font-family:var(--serif);font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px;font-weight:400}
+h2{font-family:var(--serif);font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:0 0 6px;font-weight:400}
+.fact{font-size:13px;color:var(--ink2);margin:0 0 18px}
+.intro{font-size:15px;margin:0 0 24px}
+section{margin:0 0 28px}
+.label{font-size:13px;color:var(--ink2);margin:0 0 4px}
+.cap{font-size:12.5px;line-height:1.5;color:var(--ink2);margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:4px;border:1px solid var(--hair);background:#fff;font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.ghost{border-color:transparent;color:var(--ink2);font-weight:400;padding:0 10px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.wide{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.back{margin:0 0 14px -10px}
+.word{text-align:center;padding:10px 0 2px}
+.syls{display:flex;justify-content:center;align-items:flex-end;gap:2px}
+.syl{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--hair);background:transparent}
+.dot.on{width:13px;height:13px;background:var(--teal);border-color:var(--teal)}
+.syl .t{font-family:var(--serif);font-size:46px;line-height:1.05;letter-spacing:-.025em}
+.ipa{margin-top:10px;font-size:16px;color:var(--ink2)}
+.gloze{margin-top:10px;font-size:13px;color:var(--ink2)}
+.bar{height:6px;border-radius:3px;background:var(--hair);overflow:hidden;margin:14px 0 8px}
+.bar>span{display:block;height:100%;background:var(--teal)}
+.status{margin:14px 0 0;min-height:22px;font-size:14px;color:var(--ink2)}
+.status.right{color:var(--teal);font-weight:600}
+.status.wrong{color:var(--red)}
+.heard{font-size:13px;color:var(--ink2);margin-top:4px}
+.levels{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:8px 0 16px}
+.level{display:flex;align-items:center;justify-content:center;height:30px;border:1px solid var(--hair);border-radius:6px;font-size:12px;color:var(--ink4)}
+.level.open{border-color:var(--teal);color:var(--ink);font-weight:600}
+.facts{margin:0;font-size:14px}
+.facts div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--hair)}
+.facts dt{flex:0 0 34%;color:var(--ink2)}
+.facts dd{margin:0;flex:1 1 auto}
+ul.bullets{margin:8px 0 0;padding-left:20px;font-size:14px}
+ul.bullets li{margin:0 0 8px}
+.callout{background:var(--sand);border-radius:8px;padding:14px 16px;margin-top:16px}
+.callout p{margin:0;font-size:13.5px;line-height:1.5}
+.callout .ct{font-weight:600;margin-bottom:4px;color:var(--ink)}
+.closing{font-size:12.5px;color:var(--ink2);border-top:1px solid var(--hair);padding-top:16px;margin-top:8px}
+svg.tree{display:block;width:100%;max-width:380px;height:auto;margin:6px auto 4px}
+svg.chart{display:block;width:100%;height:auto;margin:12px 0 6px}
+.grid{stroke:var(--hair);stroke-width:1}
+.target{fill:none;stroke:var(--ink4);stroke-width:2;stroke-dasharray:5 4}
+.mine{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--ink2)}
+.key::before{content:"";display:inline-block;width:16px;margin-right:6px;vertical-align:middle}
+.key.t::before{border-top:2px dashed var(--ink4)}
+.key.m::before{border-top:2.5px solid var(--teal)}
+.sentence{font-family:var(--serif);font-size:25px;line-height:1.25;letter-spacing:-.02em;margin:4px 0 2px}
+.pattern{font-size:13px;color:var(--ink2)}
+.pairs{display:flex;gap:10px;margin:14px 0 4px}
+.pairs .btn{flex:1 1 0}
+.check{list-style:none;margin:14px 0 0;padding:0;font-size:14px}
+.check li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--hair)}
+.check .k{flex:0 0 96px;color:var(--ink2)}
+.check li.bad .v{color:var(--red)}
+@media(min-width:768px){.sheet{padding:36px 40px 48px;max-width:620px}.syl .t{font-size:56px}}
+</style>
+</head>
+<body>
+<div class="sheet" id="app"></div>
+<script>
+(function(){
+"use strict";
+
+var TOTAL_WORDS = 500, TOTAL_LESSONS = 50;
+
+var WORDS = [
+ {w:"ship", s:[["ship","\u0283\u026Ap"]], st:0, g:"a big boat"},
+ {w:"sheep", s:[["sheep","\u0283i\u02D0p"]], st:0, g:"the animal"},
+ {w:"sit", s:[["sit","s\u026At"]], st:0, g:"on a chair"},
+ {w:"seat", s:[["seat","si\u02D0t"]], st:0, g:"the chair itself"},
+ {w:"live", s:[["live","l\u026Av"]], st:0, g:"to have a home"},
+ {w:"leave", s:[["leave","li\u02D0v"]], st:0, g:"to go away"},
+ {w:"this", s:[["this","\u00F0\u026As"]], st:0, g:"the one here"},
+ {w:"these", s:[["these","\u00F0i\u02D0z"]], st:0, g:"the ones here"},
+ {w:"dinner", s:[["din","d\u026An"],["ner","\u0259r"]], st:0, g:"the evening meal"},
+ {w:"teacher", s:[["tea","ti\u02D0"],["cher","t\u0283\u0259r"]], st:0, g:"the one who teaches"}
+];
+
+var PAIRS = [["ship","sheep"],["sit","seat"],["live","leave"],["fill","feel"],["slip","sleep"],["chip","cheap"]];
+var SENTENCE = "These ships leave at six.";
+var STATEMENT = [0.86,0.92,0.88,0.78,0.66,0.52,0.40,0.28,0.20,0.16];
+
+function ipa(word){
+  if(word.s.length===1) return word.s[0][1];
+  return word.s.map(function(syl,i){ return (i===word.st?"\u02C8":"")+syl[1]; }).join(".");
+}
+
+/* ---------- progress ---------- */
+var KEY="pron-lesson1.v1";
+function loadProgress(){
+  try{ var raw=localStorage.getItem(KEY); if(raw){ var p=JSON.parse(raw); if(p&&Array.isArray(p.mastered)) return {mastered:p.mastered,done:!!p.done}; } }catch(e){}
+  return {mastered:[],done:false};
+}
+function saveProgress(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S.progress)); return true; }catch(e){ return false; }
+}
+var canSave=(function(){try{localStorage.setItem("pron.test","1");localStorage.removeItem("pron.test");return true;}catch(e){return false;}})();
+
+/* ---------- state ---------- */
+var S={
+  screen:"home",
+  progress:loadProgress(),
+  queue:[0,1,2,3,4,5,6,7,8,9], pos:0, streak:0,
+  note:"", verdict:"", heard:"", listening:false,
+  echoClip:"", echoNote:"", echoBusy:false,
+  earTrial:0, earTarget:"", earAnswer:null, earPlayed:false,
+  melody:[], melodyNote:"", melodyBusy:false,
+  check:null, checkBusy:false
+};
+
+/* ---------- speech ---------- */
+var hasTTS = ("speechSynthesis" in window) && (typeof window.SpeechSynthesisUtterance==="function");
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+var hasMic = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+
+function enVoices(){
+  if(!hasTTS) return [];
+  var all=window.speechSynthesis.getVoices()||[];
+  var us=all.filter(function(v){return /^en[-_]US/i.test(v.lang);});
+  return us.length?us:all.filter(function(v){return /^en/i.test(v.lang);});
+}
+function pickVoice(){
+  var pool=enVoices(); if(!pool.length) return null;
+  function rank(v){ var s=0; if(/google us english/i.test(v.name))s+=100; if(/samantha|aria|jenny|ava|allison|zira/i.test(v.name))s+=50; if(v.localService)s+=20; return s; }
+  return pool.slice().sort(function(a,b){return rank(b)-rank(a);})[0];
+}
+function speak(text,rate){
+  return new Promise(function(resolve){
+    if(!hasTTS) return resolve(false);
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US"; u.rate=rate||0.82; u.pitch=1;
+    var v=pickVoice(); if(v) u.voice=v;
+    var done=false; function fin(ok){ if(!done){done=true;resolve(ok);} }
+    u.onend=function(){fin(true);}; u.onerror=function(){fin(false);};
+    try{ window.speechSynthesis.speak(u); }catch(e){ return fin(false); }
+    setTimeout(function(){fin(false);},12000);
+  });
+}
+function listenOnce(){
+  return new Promise(function(resolve){
+    if(!SR) return resolve({ok:false,transcript:"",error:"unsupported"});
+    var settled=false, rec=null;
+    function fin(r){ if(settled) return; settled=true; try{rec&&rec.stop();}catch(e){} resolve(r); }
+    try{ rec=new SR(); }catch(e){ return resolve({ok:false,transcript:"",error:"unsupported"}); }
+    rec.lang="en-US"; rec.interimResults=false; rec.maxAlternatives=5; rec.continuous=false;
+    rec.onresult=function(ev){ var alts=[], first=ev.results&&ev.results[0]; if(first){ for(var i=0;i<first.length;i++) alts.push(String(first[i].transcript||"")); } fin({ok:true,transcript:alts.join(" | "),error:""}); };
+    rec.onerror=function(ev){ fin({ok:false,transcript:"",error:String((ev&&ev.error)||"error")}); };
+    rec.onend=function(){ fin({ok:false,transcript:"",error:"no-speech"}); };
+    try{ rec.start(); }catch(e){ fin({ok:false,transcript:"",error:"start-failed"}); }
+    setTimeout(function(){fin({ok:false,transcript:"",error:"timeout"});},9000);
+  });
+}
+function norm(s){ return s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim(); }
+function matches(heard,target){
+  var t=norm(target); if(!t) return false;
+  return heard.split("|").map(norm).some(function(a){ return a===t || a.replace(/ /g,"")===t || a.split(" ").indexOf(t)!==-1; });
+}
+function heardBest(h){ return (h.split("|")[0]||"").trim(); }
+function sttError(code){
+  if(code==="not-allowed"||code==="service-not-allowed") return "The listening check needs the microphone and an internet connection. Allow the microphone in Chrome, then try again.";
+  if(code==="network") return "The listening check needs internet, and there is none right now.";
+  if(code==="no-speech") return "Nothing was heard. Say the word a little louder.";
+  if(code==="unsupported") return "This browser cannot listen. Open the page in Chrome on your phone.";
+  if(code==="timeout") return "The listening check timed out. Try once more.";
+  return "The listening check did not finish ("+code+"). Try once more.";
+}
+function micError(err){
+  var name=String((err&&err.name)||(err&&err.message)||"error");
+  if(name==="NotAllowedError"||name==="SecurityError") return "The phone blocked the microphone. Allow it for this page in Chrome, then try again.";
+  if(name==="NotFoundError"||name==="OverconstrainedError") return "No microphone was found on this phone.";
+  if(name==="no-mic-api") return "This browser gives pages no microphone. Open the page in Chrome.";
+  return "The microphone did not open ("+name+"). Try again.";
+}
+function autoCorrelate(buf,sr){
+  var SIZE=buf.length, i, rms=0;
+  for(i=0;i<SIZE;i++) rms+=buf[i]*buf[i];
+  rms=Math.sqrt(rms/SIZE);
+  if(rms<0.012) return -1;
+  var c=new Float32Array(SIZE);
+  for(var lag=0;lag<SIZE;lag++){ var sum=0; for(i=0;i<SIZE-lag;i++) sum+=buf[i]*buf[i+lag]; c[lag]=sum; }
+  var d=0; while(d<SIZE-1 && c[d]>c[d+1]) d++;
+  var best=-1,pos=-1;
+  for(i=d;i<SIZE;i++){ if(c[i]>best){best=c[i];pos=i;} }
+  if(pos<=0) return -1;
+  var x1=c[pos-1]||0,x2=c[pos],x3=c[pos+1]||0;
+  var a=(x1+x3-2*x2)/2, b=(x3-x1)/2, p=pos;
+  if(a) p=pos-b/(2*a);
+  if(p<=0) return -1;
+  var hz=sr/p;
+  return (hz>60&&hz<500)?hz:-1;
+}
+function record(ms){
+  return new Promise(function(resolve,reject){
+    if(!hasMic) return reject(new Error("no-mic-api"));
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      var chunks=[], rec=null;
+      try{ rec=new MediaRecorder(stream); }catch(e){ rec=null; }
+      if(rec){ rec.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); }; }
+      var points=[], ctx=null, timer=0, started=performance.now();
+      try{
+        var AC=window.AudioContext||window.webkitAudioContext;
+        ctx=new AC();
+        var src=ctx.createMediaStreamSource(stream);
+        var an=ctx.createAnalyser(); an.fftSize=2048; src.connect(an);
+        var raw=new Float32Array(an.fftSize);
+        timer=setInterval(function(){
+          an.getFloatTimeDomainData(raw);
+          var small=new Float32Array(512);
+          for(var i=0;i<512;i++) small[i]=raw[i*4];
+          var hz=autoCorrelate(small, ctx?ctx.sampleRate/4:11025);
+          if(hz>0) points.push({t:(performance.now()-started)/1000,hz:hz});
+        },45);
+      }catch(e){ ctx=null; }
+      if(rec && rec.state==="inactive"){ try{ rec.start(); }catch(e){} }
+      setTimeout(function(){
+        if(timer) clearInterval(timer);
+        var finish=function(url){
+          try{ stream.getTracks().forEach(function(t){t.stop();}); }catch(e){}
+          if(ctx){ try{ ctx.close(); }catch(e){} }
+          resolve({url:url,points:points});
+        };
+        if(!rec) return finish("");
+        rec.onstop=function(){
+          var url="";
+          try{ if(chunks.length) url=URL.createObjectURL(new Blob(chunks,{type:chunks[0].type||"audio/webm"})); }catch(e){ url=""; }
+          finish(url);
+        };
+        try{ rec.stop(); }catch(e){ finish(""); }
+        setTimeout(function(){ finish(""); },1200);
+      }, ms);
+    }, function(err){ reject(err); });
+  });
+}
+function playUrl(url){
+  return new Promise(function(resolve){
+    if(!url) return resolve();
+    try{
+      var a=new Audio(url);
+      a.onended=function(){resolve();};
+      a.onerror=function(){resolve();};
+      var p=a.play(); if(p&&p.catch) p.catch(function(){resolve();});
+      setTimeout(resolve,9000);
+    }catch(e){ resolve(); }
+  });
+}
+
+/* ---------- tree ---------- */
+var TIPS=[[160,112],[144,120],[176,116],[130,132],[190,130],[118,152],[202,150],[110,172],[210,168],[126,104],[194,102],[142,90],[178,92],[160,82],[104,132],[216,134],[136,196],[184,190]];
+var SPOTS=(function(){
+  var seed=20260101;
+  function rnd(){ seed=(seed*1664525+1013904223)%4294967296; return seed/4294967296; }
+  var per=Math.ceil(TOTAL_WORDS/TIPS.length), spots=[], made=0;
+  for(var t=0;t<TIPS.length;t++){
+    for(var i=0;i<per&&made<TOTAL_WORDS;i++,made++){
+      var ang=rnd()*Math.PI*2, rad=Math.sqrt(rnd())*25;
+      spots.push({x:TIPS[t][0]+Math.cos(ang)*rad, y:TIPS[t][1]+Math.sin(ang)*rad*0.85, a:(rnd()-0.5)*80});
+    }
+  }
+  for(var k=spots.length-1;k>0;k--){ var j=Math.floor(rnd()*(k+1)); var tmp=spots[k]; spots[k]=spots[j]; spots[j]=tmp; }
+  return spots;
+})();
+function treeSVG(leaves){
+  var out='<svg class="tree" viewBox="0 0 320 300" role="img" aria-label="A tree with '+leaves+' of 500 leaves grown">';
+  out+='<path d="M160 298 C157 272 157 250 160 226" fill="none" stroke="#c0bebf" stroke-width="9" stroke-linecap="round"/>';
+  out+='<path d="M160 292 C150 296 143 297 136 298 M160 292 C170 296 177 297 184 298" fill="none" stroke="#c0bebf" stroke-width="3" stroke-linecap="round"/>';
+  for(var t=0;t<TIPS.length;t++){
+    var cx=(160+TIPS[t][0])/2+(TIPS[t][0]<160?-12:12), cy=(226+TIPS[t][1])/2+4;
+    out+='<path d="M160 226 Q'+cx+' '+cy+' '+TIPS[t][0]+' '+TIPS[t][1]+'" fill="none" stroke="#eae9ea" stroke-width="1.2" stroke-linecap="round"/>';
+  }
+  for(var i=0;i<SPOTS.length;i++){
+    var s=SPOTS[i], grown=i<leaves;
+    out+='<ellipse cx="'+s.x.toFixed(1)+'" cy="'+s.y.toFixed(1)+'" rx="6.2" ry="3.5" transform="rotate('+s.a.toFixed(1)+' '+s.x.toFixed(1)+' '+s.y.toFixed(1)+')" fill="'+(grown?"#73a89a":"none")+'" stroke="'+(grown?"#73a89a":"#c0bebf")+'" stroke-width="0.9" opacity="'+(grown?"0.95":"0.5")+'"/>';
+  }
+  out+='</svg>';
+  return out;
+}
+
+/* ---------- chart ---------- */
+function curvePath(points,w,h,pad){
+  if(!points||!points.length) return "";
+  var step=(w-pad*2)/Math.max(1,points.length-1), d="";
+  for(var i=0;i<points.length;i++){
+    var p=Math.max(0,Math.min(1,points[i]));
+    var x=pad+i*step, y=pad+(1-p)*(h-pad*2);
+    d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+  }
+  return d;
+}
+function normalise(points){
+  var hz=points.map(function(p){return p.hz;}).filter(function(v){return v>0;});
+  if(hz.length<4) return [];
+  var sorted=hz.slice().sort(function(a,b){return a-b;});
+  var lo=sorted[Math.floor(sorted.length*0.1)], hi=sorted[Math.floor(sorted.length*0.9)];
+  if(hi-lo<6) return [];
+  var t0=points[0].t, t1=points[points.length-1].t||1, grid=[], steps=28;
+  for(var i=0;i<steps;i++){
+    var t=t0+((t1-t0)*i)/(steps-1), sum=0, n=0;
+    for(var j=0;j<points.length;j++){ if(Math.abs(points[j].t-t)<(t1-t0)/steps){ sum+=points[j].hz; n++; } }
+    if(n) grid.push(Math.max(0,Math.min(1,(sum/n-lo)/(hi-lo))));
+  }
+  return grid;
+}
+
+/* ---------- render ---------- */
+var app=document.getElementById("app");
+
+function wordBlock(word){
+  var out='<div class="word"><div class="syls" aria-label="'+word.w+'">';
+  for(var i=0;i<word.s.length;i++){
+    out+='<span class="syl"><span class="dot'+(i===word.st?" on":"")+'"></span><span class="t">'+word.s[i][0]+'</span></span>';
+  }
+  out+='</div><div class="ipa">/'+ipa(word)+'/</div><div class="gloze">'+word.g+'</div></div>';
+  return out;
+}
+
+function homeView(){
+  var n=S.progress.mastered.length;
+  var out='<h1>Ship or sheep</h1><p class="fact">Lesson 1 · ten words</p>';
+  out+='<p class="intro">The short i and the long ee, the first pair that decides whether English sounds clear. Hear each word, say it, hear yourself, then one line for the melody.</p>';
+  out+='<section><p class="label">Your tree</p><h2>'+n+' of 500 leaves</h2>'+treeSVG(n);
+  out+='<p class="cap">Every word the phone understands twice in a row grows a leaf. Five hundred words fill the tree.</p></section>';
+  out+='<section><p class="label">Lessons</p><div class="levels">';
+  for(var i=1;i<=TOTAL_LESSONS;i++) out+='<span class="level'+(i===1?" open":"")+'">'+i+'</span>';
+  out+='</div><dl class="facts">';
+  out+='<div><dt>Open now</dt><dd>Lesson 1, short i and long ee, ten words</dd></div>';
+  out+='<div><dt>Locked</dt><dd>Lessons 2 to 50, ten words each</dd></div>';
+  out+='<div><dt>In a lesson</dt><dd>Hear it, say it, echo, six pairs, one melody</dd></div>';
+  out+='</dl><div class="row"><button class="btn primary wide" data-act="start">'+(n?'Back to lesson 1':'Start lesson 1')+'</button></div>';
+  out+='<p class="cap">This is lesson 1, built first so you can try the shape before the rest. The other 49 lessons are locked until I add them, ten words each, up to 500.</p></section>';
+  out+='<section><p class="label">First time here</p><p style="margin:0 0 4px">Run this once so you know what the phone will let the app do.</p>';
+  out+='<div class="row"><button class="btn" data-act="check">'+(S.checkBusy?"Checking…":"Check my phone")+'</button></div>';
+  if(S.check){
+    out+='<ul class="check">';
+    for(var c=0;c<S.check.length;c++) out+='<li class="'+(S.check[c].ok?"ok":"bad")+'"><span class="k">'+S.check[c].k+'</span><span class="v">'+S.check[c].v+'</span></li>';
+    out+='</ul>';
+  }
+  out+='</section>';
+  out+='<section><p class="label">How it works</p><ul class="bullets">';
+  out+='<li>A word is mastered when the phone understands it twice in a row. A miss comes back later in the same lesson.</li>';
+  out+='<li>Echo plays the American voice, then your own recording, twice, so you hear the difference yourself.</li>';
+  out+='<li>The ear game comes before the melody: you cannot make a difference you cannot hear.</li>';
+  out+='<li>The melody is one line per lesson. Four patterns in all: a statement falls, a yes or no question rises, a wh question falls, a list rises then falls.</li>';
+  out+='</ul><div class="callout"><p class="ct">What it cannot do</p><p>The listening check runs on the phone\'s own speech recognition, free, with no account and no key, and that needs internet. It measures whether the phone understood you, not whether you sound American. Offline, the words still play and echo still records; the listening check and the melody measurement wait for a connection.</p></div></section>';
+  out+='<div class="closing">Producer: RN@2026 · Lesson 1 of 50 · American English · '+(canSave?"Progress is kept on this phone.":"Progress is kept while this page is open.")+'</div>';
+  return out;
+}
+
+function wordView(){
+  var id=S.queue[S.pos % S.queue.length], word=WORDS[id];
+  var m=S.progress.mastered.length;
+  var out='<button class="btn ghost back" data-act="home">← Your tree</button>';
+  out+='<section><p class="label">Lesson 1 · word '+Math.min(m+1,WORDS.length)+' of '+WORDS.length+'</p>';
+  out+='<h2>Say it twice and it is yours</h2>';
+  out+='<div class="bar"><span style="width:'+(m/WORDS.length*100)+'%"></span></div>';
+  out+='<p class="cap" style="margin-top:0">'+m+' of '+WORDS.length+' words mastered in this lesson</p>';
+  out+=wordBlock(word);
+  out+='<div class="row">';
+  out+='<button class="btn" data-act="hear"'+(S.listening?" disabled":"")+'>Hear it</button>';
+  out+='<button class="btn primary" data-act="say"'+(S.listening?" disabled":"")+'>'+(S.listening?"Listening…":"Say it")+'</button>';
+  out+='<button class="btn ghost" data-act="echo"'+(S.listening?" disabled":"")+'>Echo</button>';
+  out+='</div>';
+  out+='<p class="status '+(S.verdict||"")+'">'+(S.note||"Hear it, then say it. The phone listens and tells you what it heard.")+'</p>';
+  if(S.heard) out+='<div class="heard">Heard: '+S.heard+'</div>';
+  out+='<p class="cap">The listening check runs on the phone\'s own speech recognition, which needs internet. It measures whether the phone understood the word, not how American you sound.</p></section>';
+  return out;
+}
+
+function echoView(){
+  var id=S.queue[S.pos % S.queue.length], word=WORDS[id];
+  var out='<button class="btn ghost back" data-act="back-word">← Back to the word</button>';
+  out+='<section><p class="label">Echo</p><h2>Hear it, then hear yourself</h2>';
+  out+=wordBlock(word);
+  out+='<p style="margin:14px 0 0">Play the American voice, then your own recording straight after it. Twice. Your ear corrects faster when the two sit side by side.</p>';
+  out+='<div class="row">';
+  out+='<button class="btn" data-act="echo-hear"'+(S.echoBusy?" disabled":"")+'>Hear the word</button>';
+  out+='<button class="btn primary" data-act="echo-rec"'+(S.echoBusy?" disabled":"")+'>'+(S.echoClip?"Record again":"Record me")+'</button>';
+  out+='<button class="btn ghost" data-act="echo-play"'+((S.echoBusy||!S.echoClip)?" disabled":"")+'>Play both, twice</button>';
+  out+='</div>';
+  out+='<p class="status">'+(S.echoNote||"Two seconds of your voice is enough.")+'</p>';
+  out+='<p class="cap">Your recording stays on this phone. Nothing is uploaded anywhere.</p></section>';
+  return out;
+}
+
+function earView(){
+  var pair=PAIRS[S.earTrial % PAIRS.length];
+  var out='<section><p class="label">Your ear</p><h2>Which one did you hear?</h2>';
+  out+='<p style="margin:8px 0 0">Six pairs of words that beginners mix up. Listen, then tap the one you heard. Your ear has to hear the difference before your mouth can make it.</p>';
+  out+='<p class="cap" style="margin-top:10px">Pair '+Math.min(S.earTrial+1,PAIRS.length)+' of '+PAIRS.length+'</p>';
+  out+='<div class="row"><button class="btn" data-act="ear-play">Play it again</button></div>';
+  out+='<div class="pairs">';
+  for(var i=0;i<pair.length;i++){
+    var w=pair[i];
+    var cls="btn";
+    if(S.earAnswer!==null) cls += (w===S.earTarget?" primary":" ghost");
+    out+='<button class="'+cls+'" data-act="ear-answer" data-word="'+w+'"'+(S.earAnswer!==null?" disabled":"")+'>'+w+'</button>';
+  }
+  out+='</div>';
+  out+='<p class="status">'+(S.earAnswer===null?"Tap the word you heard.":(S.earAnswer?"Right. That is the one.":"That was \""+S.earTarget+"\". Listen for the long ee."))+'</p>';
+  out+='<button class="btn primary" data-act="ear-next"'+(S.earAnswer===null?" disabled":"")+'>'+(S.earTrial+1>=PAIRS.length?"Finish the ear game":"Next pair")+'</button>';
+  out+='</section>';
+  return out;
+}
+
+function melodyView(){
+  var mine=S.melody;
+  var out='<section><p class="label">Melody</p><h2>One line, one shape</h2>';
+  out+='<p class="sentence">'+SENTENCE+'</p><p class="pattern">a statement falls</p>';
+  out+='<svg class="chart" viewBox="0 0 320 120" role="img" aria-label="Pitch over time: the target line and your own line">';
+  for(var i=0;i<4;i++) out+='<line class="grid" x1="10" x2="310" y1="'+(20+i*26)+'" y2="'+(20+i*26)+'"/>';
+  out+='<path class="target" d="'+curvePath(STATEMENT,320,120,14)+'"/>';
+  if(mine.length) out+='<path class="mine" d="'+curvePath(mine,320,120,14)+'"/>';
+  out+='</svg>';
+  out+='<div class="legend"><span class="key t">The shape to aim for</span><span class="key m">Your voice</span></div>';
+  out+='<div class="row">';
+  out+='<button class="btn" data-act="mel-hear"'+(S.melodyBusy?" disabled":"")+'>Hear the line</button>';
+  out+='<button class="btn primary" data-act="mel-rec"'+(S.melodyBusy?" disabled":"")+'>'+(mine.length?"Record again":"Record my line")+'</button>';
+  out+='</div>';
+  out+='<p class="status">'+(S.melodyNote||"Say it after the American voice, at the same speed.")+'</p>';
+  out+='<div class="callout"><p class="ct">What this measures</p><p>The shape is the pattern itself, not a recording of the voice. Your line is measured from your own microphone, so it shows the melody you actually made, not how American it sounds.</p></div>';
+  out+='<div class="row"><button class="btn wide" data-act="home">Finish the lesson</button></div>';
+  out+='</section>';
+  return out;
+}
+
+function render(){
+  var view="";
+  if(S.screen==="home") view=homeView();
+  else if(S.screen==="word") view=wordView();
+  else if(S.screen==="echo") view=echoView();
+  else if(S.screen==="ear") view=earView();
+  else if(S.screen==="melody") view=melodyView();
+  app.innerHTML=view;
+  window.scrollTo(0,0);
+}
+
+/* ---------- actions ---------- */
+function currentWord(){ return WORDS[S.queue[S.pos % S.queue.length]]; }
+
+function startLesson(){ S.screen="word"; S.note=""; S.verdict=""; S.heard=""; render(); }
+
+function hear(){ speak(currentWord().w,0.8); }
+
+function sayIt(){
+  if(S.listening) return;
+  var word=currentWord(), id=S.queue[S.pos % S.queue.length];
+  S.listening=true; S.verdict=""; S.heard=""; S.note="Listening. Say the word now."; render();
+  listenOnce().then(function(r){
+    S.listening=false;
+    if(!r.ok){ S.note=sttError(r.error); render(); return; }
+    S.heard=heardBest(r.transcript);
+    if(matches(r.transcript,word.w)){
+      S.verdict="right";
+      S.streak++;
+      if(S.streak>=2){
+        if(S.progress.mastered.indexOf(id)===-1) S.progress.mastered=S.progress.mastered.concat([id]);
+        S.progress.done=S.progress.mastered.length>=WORDS.length;
+        saveProgress();
+        S.streak=0; S.verdict=""; S.heard="";
+        S.note="\""+word.w+"\" is yours. Two in a row.";
+        if(S.progress.mastered.length>=WORDS.length){ S.screen="ear"; S.earTrial=0; S.earAnswer=null; startEar(); return; }
+        S.pos++;
+        render();
+        setTimeout(function(){ if(S.screen==="word"){ S.note=""; render(); } }, 1200);
+        return;
+      }
+      S.note="Understood. Once more in a row and the word is yours.";
+      render(); return;
+    }
+    S.verdict="wrong"; S.streak=0;
+    S.note="The phone heard \""+(heardBest(r.transcript)||"nothing")+"\". Listen again, then say it once more.";
+    S.queue=S.queue.concat([id]); S.pos++;
+    render();
+  });
+}
+
+function startEar(){
+  var pair=PAIRS[S.earTrial % PAIRS.length];
+  S.earTarget=Math.random()<0.5?pair[0]:pair[1];
+  S.earAnswer=null;
+  speak(S.earTarget,0.8);
+  render();
+}
+
+function checkPhone(){
+  S.checkBusy=true; render();
+  var out=[];
+  out.push({k:"Voice out", ok: hasTTS && enVoices().length>0, v: hasTTS ? (enVoices().length? enVoices().length+" American voices on this phone" : "No American voice listed. Tap again in a second.") : "This browser cannot speak. Open the page in Chrome."});
+  out.push({k:"Listening", ok: !!SR, v: SR? "Speech recognition is available" : "No speech recognition. Use Chrome on Android."});
+  if(hasMic){
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      stream.getTracks().forEach(function(t){t.stop();});
+      out.push({k:"Microphone", ok:true, v:"Allowed"});
+      S.check=out; S.checkBusy=false; render();
+    }, function(err){
+      out.push({k:"Microphone", ok:false, v:micError(err)});
+      S.check=out; S.checkBusy=false; render();
+    });
+  } else {
+    out.push({k:"Microphone", ok:false, v:"This browser gives pages no microphone. Open the page in Chrome."});
+    S.check=out; S.checkBusy=false; render();
+  }
+}
+
+app.addEventListener("click", function(e){
+  var el=e.target.closest("[data-act]");
+  if(!el) return;
+  var act=el.getAttribute("data-act");
+  if(act==="start") return startLesson();
+  if(act==="home"){ S.screen="home"; S.note=""; S.verdict=""; S.heard=""; return render(); }
+  if(act==="hear") return hear();
+  if(act==="say") return sayIt();
+  if(act==="echo"){ S.screen="echo"; S.echoNote=""; return render(); }
+  if(act==="back-word"){ S.screen="word"; S.note=""; return render(); }
+  if(act==="echo-hear") return speak(currentWord().w,0.8);
+  if(act==="echo-rec"){
+    S.echoBusy=true; S.echoNote="Recording for two seconds. Say the word once, clearly."; render();
+    record(2200).then(function(c){
+      S.echoClip=c.url||""; S.echoBusy=false;
+      S.echoNote=c.url?"Recorded. Now play the two voices side by side.":"The recording came back empty. Try again.";
+      render();
+    }, function(err){ S.echoBusy=false; S.echoNote=micError(err); render(); });
+    return;
+  }
+  if(act==="echo-play"){
+    if(!S.echoClip) return;
+    var w=currentWord().w, url=S.echoClip;
+    S.echoBusy=true; S.echoNote="The native voice, then you. Twice."; render();
+    (async function(){
+      for(var round=0;round<2;round++){ await speak(w,0.8); await playUrl(url); }
+      S.echoBusy=false; S.echoNote="That was the native voice and your own, twice."; render();
+    })();
+    return;
+  }
+  if(act==="ear-play") return speak(S.earTarget,0.8);
+  if(act==="ear-answer"){
+    if(S.earAnswer!==null) return;
+    var w2=el.getAttribute("data-word");
+    S.earAnswer=(w2===S.earTarget);
+    return render();
+  }
+  if(act==="ear-next"){
+    if(S.earTrial+1>=PAIRS.length){ S.screen="melody"; return render(); }
+    S.earTrial++; return startEar();
+  }
+  if(act==="mel-hear") return speak(SENTENCE,0.8);
+  if(act==="mel-rec"){
+    S.melodyBusy=true; S.melodyNote="Recording for four seconds. Say the whole line once."; render();
+    record(4000).then(function(c){
+      var line=normalise(c.points);
+      S.melody=line; S.melodyBusy=false;
+      if(!line.length){ S.melodyNote="No clear voice came through. Stand a little closer to the phone and say the line again."; return render(); }
+      var third=Math.max(3,Math.round(line.length/3));
+      var head=line.slice(0,third), tail=line.slice(-third);
+      var avg=function(a){ return a.reduce(function(x,y){return x+y;},0)/a.length; };
+      var fell=avg(tail)<avg(head)-0.1, rose=avg(tail)>avg(head)+0.1;
+      S.melodyNote=fell?"Your line fell at the end. That is the statement pattern.":(rose?"Your line rose at the end. The statement has to fall.":"Your line stayed flat at the end. Let it drop on the last word.");
+      render();
+    }, function(err){ S.melodyBusy=false; S.melodyNote=micError(err); render(); });
+    return;
+  }
+});
+
+var HASH=(location.hash||"").replace("#","");
+if(HASH==="word"||HASH==="echo"||HASH==="ear"||HASH==="melody"){ S.screen=HASH; }
+if(hasTTS){ try{ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged=function(){ window.speechSynthesis.getVoices(); }; }catch(e){} }
+render();
+})();
+</script>
+</body>
+</html>
