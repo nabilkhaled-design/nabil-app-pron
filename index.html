@@ -1046,9 +1046,53 @@ var L47W=[
 ];
 var L47P=[["farmer","driver"],["singer","writer"],["king","queen"],["police","actor"]];
 
+var L48W=[
+ {w:"walked",s:[["walked","w\u0254kt"]],st:0,g:"past of walk",art:"walked"},
+ {w:"played",s:[["played","ple\u026ad"]],st:0,g:"past of play",art:"play"},
+ {w:"wanted",s:[["wan","w\u0251n"],["ted","t\u026ad"]],st:0,g:"past of want",art:"want"},
+ {w:"clothes",s:[["clothes","klo\u028a\u00f0z"]],st:0,g:"shirt, trousers, dress",art:"clothes"},
+ {w:"trousers",s:[["trou","tra\u028a"],["sers","z\u0259rz"]],st:0,g:"you wear them on your legs",art:"trousers"},
+ {w:"question",s:[["ques","kwes"],["tion","t\u0283\u0259n"]],st:0,g:"you ask it",art:"thing"},
+ {w:"thirteen",s:[["thir","\u03b8\u025cr"],["teen","ti\u02d0n"]],st:1,g:"the number after twelve",art:"thirteen"},
+ {w:"thirty",s:[["thir","\u03b8\u025cr"],["ty","ti"]],st:0,g:"three times ten",art:"thirty"},
+ {w:"computer",s:[["com","k\u0259m"],["pu","pju\u02d0"],["ter","t\u0259r"]],st:1,g:"you work on it",art:"show"},
+ {w:"restaurant",s:[["res","res"],["tau","t\u0259"],["rant","r\u0251nt"]],st:0,g:"where you eat out",art:"food"}
+];
+var L48P=[["walked","played"],["thirteen","thirty"],["clothes","trousers"],["question","restaurant"]];
+var L49W=[
+ {w:"bread",s:[["bread","bred"]],st:0,g:"you make toast with it",art:"bread"},
+ {w:"milk",s:[["milk","m\u026alk"]],st:0,g:"white, from a cow",art:"milk"},
+ {w:"egg",s:[["egg","e\u0261"]],st:0,g:"a hen gives it",art:"egg"},
+ {w:"tea",s:[["tea","ti\u02d0"]],st:0,g:"hot, in a cup",art:"tea"},
+ {w:"rice",s:[["rice","ra\u026as"]],st:0,g:"small white grains",art:"rice"},
+ {w:"cheese",s:[["cheese","t\u0283i\u02d0z"]],st:0,g:"yellow food from milk",art:"cheese"},
+ {w:"fish",s:[["fish","f\u026a\u0283"]],st:0,g:"it swims",art:"fish"},
+ {w:"meat",s:[["meat","mi\u02d0t"]],st:0,g:"chicken or cow",art:"meat"},
+ {w:"water",s:[["wa","w\u0254"],["ter","t\u0259r"]],st:0,g:"you drink it every day",art:"water"},
+ {w:"coffee",s:[["cof","k\u0254"],["fee","fi"]],st:0,g:"hot and brown",art:"coffee"}
+];
+var L49P=[["bread","milk"],["egg","tea"],["rice","cheese"],["fish","meat"]];
+var L50W=[
+ {w:"ship",s:[["ship","\u0283\u026ap"]],st:0,g:"a big boat",art:"ship"},
+ {w:"sheep",s:[["sheep","\u0283i\u02d0p"]],st:0,g:"a farm animal with wool",art:"sheep"},
+ {w:"think",s:[["think","\u03b8\u026a\u014bk"]],st:0,g:"you do it with your head",art:"think"},
+ {w:"sink",s:[["sink","s\u026a\u014bk"]],st:0,g:"water goes down it",art:"cup"},
+ {w:"thirteen",s:[["thir","\u03b8\u025cr"],["teen","ti\u02d0n"]],st:1,g:"the number after twelve",art:"thirteen"},
+ {w:"thirty",s:[["thir","\u03b8\u025cr"],["ty","ti"]],st:0,g:"three times ten",art:"thirty"},
+ {w:"walked",s:[["walked","w\u0254kt"]],st:0,g:"past of walk",art:"walked"},
+ {w:"played",s:[["played","ple\u026ad"]],st:0,g:"past of play",art:"play"},
+ {w:"clothes",s:[["clothes","klo\u028a\u00f0z"]],st:0,g:"shirt, trousers, dress",art:"clothes"},
+ {w:"question",s:[["ques","kwes"],["tion","t\u0283\u0259n"]],st:0,g:"you ask it",art:"thing"}
+];
+var L50P=[["ship","sheep"],["think","sink"],["thirteen","thirty"],["walked","played"]];
+
 var PAIRS=[["ship","sheep"],["sit","seat"],["live","leave"],["fill","feel"],["slip","sleep"],["chip","cheap"]];
 var SENTENCE="These ships leave at six.";
 var STATEMENT=[0.86,0.92,0.88,0.78,0.66,0.52,0.40,0.28,0.20,0.16];
+var YESNO=[0.52,0.56,0.60,0.58,0.54,0.58,0.66,0.78,0.90,0.98];
+var WHQ=[0.92,0.94,0.88,0.76,0.62,0.48,0.36,0.26,0.20,0.16];
+var LISTM=[0.74,0.80,0.74,0.86,0.80,0.86,0.58,0.40,0.26,0.16];
+function targetCurve(pat){ return pat==="yesno"?YESNO:(pat==="list"?LISTM:(pat==="wh"?WHQ:STATEMENT)); }
 function ipa(w){ if(w.s.length===1) return w.s[0][1]; return w.s.map(function(s,i){return (i===w.st?"\u02C8":"")+s[1];}).join("."); }
 /* ---------- speech ---------- */
 var hasTTS=("speechSynthesis" in window)&&(typeof window.SpeechSynthesisUtterance==="function");
@@ -1234,7 +1278,10 @@ for(var i=0;i<SPINE.length;i++){
   LESSONS.push({n:i+2,title:SPINE[i][0],kicker:SPINE[i][1],colour:COLOURS[i%COLOURS.length],pattern:i%2?"yesno":"statement",sentence:"",words:[],pairs:[],built:false});
 }
 
-LESSONS[28].title="Hard endings"; LESSONS[28].kicker="-nt, -nd, -st, -kt"; LESSONS[31].title="Long words"; LESSONS[31].kicker="where the stress falls"; LESSONS[46].title="Jobs"; LESSONS[46].kicker="farmer, driver, nurse"; LESSONS[46].words=L47W; LESSONS[46].pairs=L47P; LESSONS[46].sentence="Is the driver at the hotel?"; LESSONS[46].pattern="yesno"; LESSONS[46].built=true;
+LESSONS[28].title="Hard endings"; LESSONS[28].kicker="-nt, -nd, -st, -kt"; LESSONS[31].title="Long words"; LESSONS[31].kicker="where the stress falls"; LESSONS[49].title="The last review"; LESSONS[49].kicker="everything hard, in one place"; LESSONS[49].words=L50W; LESSONS[49].pairs=L50P; LESSONS[49].sentence="I speak English every day."; LESSONS[49].pattern="statement"; LESSONS[49].built=true;
+LESSONS[48].title="The list melody"; LESSONS[48].kicker="up on each, down at the end"; LESSONS[48].words=L49W; LESSONS[48].pairs=L49P; LESSONS[48].sentence="I bought bread, milk, eggs and tea."; LESSONS[48].pattern="list"; LESSONS[48].built=true;
+LESSONS[47].title="Review two"; LESSONS[47].kicker="the hardest of the last fifteen"; LESSONS[47].words=L48W; LESSONS[47].pairs=L48P; LESSONS[47].sentence="The computer is in the restaurant."; LESSONS[47].pattern="statement"; LESSONS[47].built=true;
+LESSONS[46].title="Jobs"; LESSONS[46].kicker="farmer, driver, nurse"; LESSONS[46].words=L47W; LESSONS[46].pairs=L47P; LESSONS[46].sentence="Is the driver at the hotel?"; LESSONS[46].pattern="yesno"; LESSONS[46].built=true;
 LESSONS[45].title="Animals"; LESSONS[45].kicker="cow, goat, duck"; LESSONS[45].words=L46W; LESSONS[45].pairs=L46P; LESSONS[45].sentence="The dog and the cat are in the garden."; LESSONS[45].pattern="statement"; LESSONS[45].built=true;
 LESSONS[44].title="Clothes"; LESSONS[44].kicker="shirt, coat, trousers"; LESSONS[44].words=L45W; LESSONS[44].pairs=L45P; LESSONS[44].sentence="Is the coat in the room?"; LESSONS[44].pattern="yesno"; LESSONS[44].built=true;
 LESSONS[43].title="Colours"; LESSONS[43].kicker="green, brown, pink"; LESSONS[43].words=L44W; LESSONS[43].pairs=L44P; LESSONS[43].sentence="My shirt is green and white."; LESSONS[43].pattern="statement"; LESSONS[43].built=true;
@@ -1408,11 +1455,11 @@ function earView(){
 function melodyView(){
   var l=cur(), mine=S.melody;
   var o=topbar(true);
-  o+='<div class="hero enter"><div class="kicker">Melody \u00b7 '+(l.pattern==="yesno"?"a yes or no question rises":"a statement falls")+'</div><h1>One line<br><span class="thin">one shape</span></h1></div>';
+  o+='<div class="hero enter"><div class="kicker">Melody \u00b7 '+(l.pattern==="yesno"?"a yes or no question rises":(l.pattern==="list"?"a list rises, then falls":(l.pattern==="wh"?"a wh question falls":"a statement falls")))+'</div><h1>One line<br><span class="thin">one shape</span></h1></div>';
   o+='<div class="card enter"><div class="sentence">'+(l.sentence||"These ships leave at six.")+'</div>';
   o+='<svg class="chart" viewBox="0 0 320 130" role="img" aria-label="Pitch over time">';
   for(var i=0;i<4;i++) o+='<line class="gridline" x1="10" x2="310" y1="'+(22+i*28)+'" y2="'+(22+i*28)+'"/>';
-  o+='<path class="targetline" d="'+curvePath(STATEMENT,320,130,14)+'"/>';
+  o+='<path class="targetline" d="'+curvePath(targetCurve(l.pattern),320,130,14)+'"/>';
   if(mine.length) o+='<path class="mineline" style="stroke:'+l.colour+'" d="'+curvePath(mine,320,130,14)+'"/>';
   o+='</svg><div class="legend"><span class="key t">The shape to aim for</span><span class="key m">Your voice</span></div>';
   o+='<div class="status">'+(S.melodyNote||"Say it after the American voice, at the same speed.")+'</div></div>';
