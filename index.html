@@ -368,6 +368,16 @@ apple: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><path d
 pencil: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="96" y="60" width="128" height="26" rx="6" fill="'+C.lime+'" transform="rotate(-32 160 73)"/><path d="M78 168 l20 -34 l24 16 l-18 34 Z" fill="'+C.cream+'"/><path d="M78 168 l6 -14 l12 8 Z" fill="#2E2440"/><rect x="206" y="52" width="22" height="26" rx="6" fill="'+C.hot+'" transform="rotate(-32 217 65)"/>'),
 people: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><circle cx="96" cy="80" r="20" fill="'+C.cream+'"/><path d="M66 168 q0 -48 30 -48 q30 0 30 48 Z" fill="'+C.muted+'"/><circle cx="224" cy="80" r="20" fill="'+C.cream+'"/><path d="M194 168 q0 -48 30 -48 q30 0 30 48 Z" fill="'+C.muted+'"/><circle cx="160" cy="66" r="26" fill="'+C.cream+'"/><path d="M124 168 q0 -60 36 -60 q36 0 36 60 Z" fill="'+C.hot+'"/>'),
 careful: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><path d="M160 34 l58 22 v46 q0 44 -58 66 q-58 -22 -58 -66 V56 Z" fill="'+C.cream+'"/><rect x="150" y="62" width="20" height="46" rx="10" fill="'+C.hot+'"/><circle cx="160" cy="124" r="10" fill="'+C.hot+'"/>'),
+thirteen: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="66" y="46" width="188" height="112" rx="22" fill="'+C.hot+'"/><text x="160" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="800" fill="'+C.cream+'">13</text>'),
+thirty: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="66" y="46" width="188" height="112" rx="22" fill="'+C.lime+'"/><text x="160" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="800" fill="#160E06">30</text>'),
+fourteen: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="66" y="46" width="188" height="112" rx="22" fill="'+C.muted+'"/><text x="160" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="800" fill="'+C.cream+'">14</text>'),
+forty: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="66" y="46" width="188" height="112" rx="22" fill="'+C.cream+'"/><text x="160" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="800" fill="#160E06">40</text>'),
+fifteen: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="66" y="46" width="188" height="112" rx="22" fill="'+C.lime+'"/><text x="160" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="800" fill="#160E06">15</text>'),
+fifty: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="66" y="46" width="188" height="112" rx="22" fill="'+C.hot+'"/><text x="160" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="800" fill="'+C.cream+'">50</text>'),
+sixteen: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="66" y="46" width="188" height="112" rx="22" fill="'+C.muted+'"/><text x="160" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="800" fill="'+C.cream+'">16</text>'),
+sixty: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="66" y="46" width="188" height="112" rx="22" fill="'+C.lime+'"/><text x="160" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="800" fill="#160E06">60</text>'),
+eighteen: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="66" y="46" width="188" height="112" rx="22" fill="'+C.hot+'"/><text x="160" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="800" fill="'+C.cream+'">18</text>'),
+eighty: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="66" y="46" width="188" height="112" rx="22" fill="'+C.cream+'"/><text x="160" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="800" fill="#160E06">80</text>'),
 };
 
 var WORDS=[
@@ -800,6 +810,46 @@ var L32W=[
 ];
 var L32P=[["restaurant","remember"],["computer","different"],["birthday","yesterday"],["expensive","sometimes"]];
 
+var L33W=[
+ {w:"eating",s:[["eat","i\u02d0t"],["ing","\u026a\u014b"]],st:0,g:"what you do at lunch",art:"eat"},
+ {w:"drinking",s:[["drink","dr\u026a\u014bk"],["ing","\u026a\u014b"]],st:0,g:"water, tea, coffee",art:"cup"},
+ {w:"walking",s:[["walk","w\u0254k"],["ing","\u026a\u014b"]],st:0,g:"going on your feet",art:"walked"},
+ {w:"playing",s:[["play","ple\u026a"],["ing","\u026a\u014b"]],st:0,g:"having fun",art:"play"},
+ {w:"working",s:[["work","w\u025crk"],["ing","\u026a\u014b"]],st:0,g:"doing your job",art:"work"},
+ {w:"cooking",s:[["cook","k\u028ak"],["ing","\u026a\u014b"]],st:0,g:"making food",art:"cooked"},
+ {w:"sleeping",s:[["sleep","sli\u02d0p"],["ing","\u026a\u014b"]],st:0,g:"resting at night",art:"sleep"},
+ {w:"waiting",s:[["wait","we\u026at"],["ing","\u026a\u014b"]],st:0,g:"staying until it comes",art:"wait"},
+ {w:"running",s:[["run","r\u028cn"],["ning","n\u026a\u014b"]],st:0,g:"going fast on foot",art:"run"},
+ {w:"listening",s:[["lis","l\u026as"],["ten","t\u0259n"],["ing","\u026a\u014b"]],st:0,g:"using your ears",art:"see"}
+];
+var L33P=[["eating","drinking"],["walking","working"],["playing","cooking"],["running","listening"]];
+var L34W=[
+ {w:"thirteen",s:[["thir","\u03b8\u025cr"],["teen","ti\u02d0n"]],st:1,g:"the number after twelve",art:"thirteen"},
+ {w:"thirty",s:[["thir","\u03b8\u025cr"],["ty","ti"]],st:0,g:"three times ten",art:"thirty"},
+ {w:"fourteen",s:[["four","f\u0254r"],["teen","ti\u02d0n"]],st:1,g:"the number after thirteen",art:"fourteen"},
+ {w:"forty",s:[["for","f\u0254r"],["ty","ti"]],st:0,g:"four times ten",art:"forty"},
+ {w:"fifteen",s:[["fif","f\u026af"],["teen","ti\u02d0n"]],st:1,g:"the number after fourteen",art:"fifteen"},
+ {w:"fifty",s:[["fif","f\u026af"],["ty","ti"]],st:0,g:"five times ten",art:"fifty"},
+ {w:"sixteen",s:[["six","s\u026aks"],["teen","ti\u02d0n"]],st:1,g:"the number after fifteen",art:"sixteen"},
+ {w:"sixty",s:[["six","s\u026aks"],["ty","ti"]],st:0,g:"six times ten",art:"sixty"},
+ {w:"eighteen",s:[["eigh","e\u026a"],["teen","ti\u02d0n"]],st:1,g:"the number after seventeen",art:"eighteen"},
+ {w:"eighty",s:[["eigh","e\u026a"],["ty","ti"]],st:0,g:"eight times ten",art:"eighty"}
+];
+var L34P=[["thirteen","thirty"],["fourteen","forty"],["fifteen","fifty"],["eighteen","eighty"]];
+var L35W=[
+ {w:"ship",s:[["ship","\u0283\u026ap"]],st:0,g:"a big boat",art:"ship"},
+ {w:"sheep",s:[["sheep","\u0283i\u02d0p"]],st:0,g:"a farm animal with wool",art:"sheep"},
+ {w:"bad",s:[["bad","b\u00e6d"]],st:0,g:"not good",art:"bad"},
+ {w:"bed",s:[["bed","bed"]],st:0,g:"you sleep on it",art:"bed"},
+ {w:"cut",s:[["cut","k\u028ct"]],st:0,g:"to use a knife",art:"cut"},
+ {w:"cart",s:[["cart","k\u0251rt"]],st:0,g:"you push it in a shop",art:"car"},
+ {w:"pen",s:[["pen","pen"]],st:0,g:"you write with it",art:"pen"},
+ {w:"pain",s:[["pain","pe\u026an"]],st:0,g:"it hurts",art:"sick"},
+ {w:"think",s:[["think","\u03b8\u026a\u014bk"]],st:0,g:"you do it with your head",art:"think"},
+ {w:"sink",s:[["sink","s\u026a\u014bk"]],st:0,g:"water goes down it",art:"cup"}
+];
+var L35P=[["ship","sheep"],["bad","bed"],["cut","cart"],["pen","pain"]];
+
 var PAIRS=[["ship","sheep"],["sit","seat"],["live","leave"],["fill","feel"],["slip","sleep"],["chip","cheap"]];
 var SENTENCE="These ships leave at six.";
 var STATEMENT=[0.86,0.92,0.88,0.78,0.66,0.52,0.40,0.28,0.20,0.16];
@@ -988,7 +1038,10 @@ for(var i=0;i<SPINE.length;i++){
   LESSONS.push({n:i+2,title:SPINE[i][0],kicker:SPINE[i][1],colour:COLOURS[i%COLOURS.length],pattern:i%2?"yesno":"statement",sentence:"",words:[],pairs:[],built:false});
 }
 
-LESSONS[28].title="Hard endings"; LESSONS[28].kicker="-nt, -nd, -st, -kt"; LESSONS[31].title="Long words"; LESSONS[31].kicker="where the stress falls"; LESSONS[31].words=L32W; LESSONS[31].pairs=L32P; LESSONS[31].sentence="I remember the restaurant on the computer."; LESSONS[31].pattern="statement"; LESSONS[31].built=true;
+LESSONS[28].title="Hard endings"; LESSONS[28].kicker="-nt, -nd, -st, -kt"; LESSONS[31].title="Long words"; LESSONS[31].kicker="where the stress falls"; LESSONS[34].title="Review one"; LESSONS[34].kicker="the ten hardest pairs"; LESSONS[34].words=L35W; LESSONS[34].pairs=L35P; LESSONS[34].sentence="Is that sheep in the ship?"; LESSONS[34].pattern="yesno"; LESSONS[34].built=true;
+LESSONS[33].title="Numbers"; LESSONS[33].kicker="thirteen or thirty"; LESSONS[33].words=L34W; LESSONS[33].pairs=L34P; LESSONS[33].sentence="The bus leaves at thirteen thirty."; LESSONS[33].pattern="statement"; LESSONS[33].built=true;
+LESSONS[32].title="Saying -ing"; LESSONS[32].kicker="the end of the word"; LESSONS[32].words=L33W; LESSONS[32].pairs=L33P; LESSONS[32].sentence="Is she cooking and listening?"; LESSONS[32].pattern="yesno"; LESSONS[32].built=true;
+LESSONS[31].words=L32W; LESSONS[31].pairs=L32P; LESSONS[31].sentence="I remember the restaurant on the computer."; LESSONS[31].pattern="statement"; LESSONS[31].built=true;
 LESSONS[30].title="The little ending"; LESSONS[30].kicker="the -el sound"; LESSONS[30].words=L31W; LESSONS[30].pairs=L31P; LESSONS[30].sentence="Is the apple on the table?"; LESSONS[30].pattern="yesno"; LESSONS[30].built=true;
 LESSONS[29].title="Hat and at"; LESSONS[29].kicker="h against nothing"; LESSONS[29].words=L30W; LESSONS[29].pairs=L30P; LESSONS[29].sentence="Is the hat on the table?"; LESSONS[29].pattern="yesno"; LESSONS[29].built=true;
 LESSONS[28].words=L29W; LESSONS[28].pairs=L29P; LESSONS[28].sentence="The last bus is fast."; LESSONS[28].pattern="statement"; LESSONS[28].built=true;
