@@ -378,6 +378,10 @@ sixteen: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect
 sixty: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="66" y="46" width="188" height="112" rx="22" fill="'+C.lime+'"/><text x="160" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="800" fill="#160E06">60</text>'),
 eighteen: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="66" y="46" width="188" height="112" rx="22" fill="'+C.hot+'"/><text x="160" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="800" fill="'+C.cream+'">18</text>'),
 eighty: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="66" y="46" width="188" height="112" rx="22" fill="'+C.cream+'"/><text x="160" y="124" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="62" font-weight="800" fill="#160E06">80</text>'),
+knife: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><path d="M96 152 l96 -110 q10 -12 18 -2 l14 18 q6 10 -4 18 l-96 88 Z" fill="'+C.cream+'"/><rect x="76" y="146" width="52" height="20" rx="10" fill="'+C.muted+'" transform="rotate(-42 102 156)"/><path d="M180 40 l20 26" stroke="'+C.lime+'" stroke-width="7" stroke-linecap="round"/>'),
+wrong: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><circle cx="160" cy="100" r="62" fill="'+C.hot+'"/><path d="M132 72 l56 56 M188 72 l-56 56" stroke="'+C.cream+'" stroke-width="14" stroke-linecap="round"/>'),
+how: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><text x="150" y="128" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="96" font-weight="800" fill="'+C.lime+'">?</text><path d="M204 60 q34 20 26 54" stroke="'+C.hot+'" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M226 106 l6 22 l-24 -6 Z" fill="'+C.hot+'"/>'),
+which: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="56" y="56" width="80" height="64" rx="10" fill="'+C.muted+'"/><rect x="160" y="56" width="80" height="64" rx="10" fill="'+C.lime+'"/><rect x="108" y="130" width="80" height="10" rx="5" fill="'+C.cream+'" opacity="0.5"/><circle cx="196" cy="88" r="14" fill="#160E06"/><path d="M236 150 l0 20" stroke="'+C.hot+'" stroke-width="8" stroke-linecap="round"/><path d="M222 158 l14 18 l14 -18 Z" fill="'+C.hot+'"/>'),
 };
 
 var WORDS=[
@@ -850,6 +854,46 @@ var L35W=[
 ];
 var L35P=[["ship","sheep"],["bad","bed"],["cut","cart"],["pen","pain"]];
 
+var L36W=[
+ {w:"knife",s:[["knife","na\u026af"]],st:0,g:"you cut with it",art:"knife"},
+ {w:"know",s:[["know","no\u028a"]],st:0,g:"to have it in your head",art:"think"},
+ {w:"write",s:[["write","ra\u026at"]],st:0,g:"to put words on paper",art:"write"},
+ {w:"listen",s:[["lis","l\u026as"],["ten","\u0259n"]],st:0,g:"to use your ears",art:"see"},
+ {w:"walk",s:[["walk","w\u0254k"]],st:0,g:"to go on your feet",art:"walked"},
+ {w:"talk",s:[["talk","t\u0254k"]],st:0,g:"to speak with someone",art:"say"},
+ {w:"wrong",s:[["wrong","r\u0254\u014b"]],st:0,g:"not right",art:"wrong"},
+ {w:"light",s:[["light","la\u026at"]],st:0,g:"the sun gives it",art:"light"},
+ {w:"night",s:[["night","na\u026at"]],st:0,g:"when it is dark",art:"night"},
+ {w:"hour",s:[["hour","a\u028a\u0259r"]],st:0,g:"sixty minutes",art:"clock"}
+];
+var L36P=[["know","night"],["write","light"],["walk","talk"],["knife","hour"]];
+var L37W=[
+ {w:"long",s:[["long","l\u0254\u014b"]],st:0,g:"not short",art:"road"},
+ {w:"short",s:[["short","\u0283\u0254rt"]],st:0,g:"not long",art:"short"},
+ {w:"big",s:[["big","b\u026a\u0261"]],st:0,g:"not small",art:"big"},
+ {w:"small",s:[["small","sm\u0254l"]],st:0,g:"not big",art:"small"},
+ {w:"hot",s:[["hot","h\u0251t"]],st:0,g:"not cold",art:"hot"},
+ {w:"cold",s:[["cold","ko\u028ald"]],st:0,g:"not hot",art:"cold"},
+ {w:"up",s:[["up","\u028cp"]],st:0,g:"not down",art:"up"},
+ {w:"down",s:[["down","da\u028an"]],st:0,g:"not up",art:"down"},
+ {w:"old",s:[["old","o\u028ald"]],st:0,g:"not new",art:"old"},
+ {w:"new",s:[["new","nu\u02d0"]],st:0,g:"not old",art:"new"}
+];
+var L37P=[["long","short"],["big","small"],["hot","cold"],["up","down"]];
+var L38W=[
+ {w:"where",s:[["where","wer"]],st:0,g:"in what place",art:"there"},
+ {w:"when",s:[["when","wen"]],st:0,g:"at what time",art:"clock"},
+ {w:"why",s:[["why","wa\u026a"]],st:0,g:"for what reason",art:"because"},
+ {w:"how",s:[["how","ha\u028a"]],st:0,g:"in what way",art:"how"},
+ {w:"what",s:[["what","w\u028ct"]],st:0,g:"which thing",art:"thing"},
+ {w:"who",s:[["who","hu\u02d0"]],st:0,g:"which person",art:"people"},
+ {w:"which",s:[["which","w\u026at\u0283"]],st:0,g:"one of these",art:"which"},
+ {w:"question",s:[["ques","kwes"],["tion","t\u0283\u0259n"]],st:0,g:"you ask it",art:"thing"},
+ {w:"answer",s:[["an","\u00e6n"],["swer","s\u0259r"]],st:0,g:"you give it back",art:"say"},
+ {w:"ask",s:[["ask","\u00e6sk"]],st:0,g:"to put a question",art:"say"}
+];
+var L38P=[["where","when"],["why","how"],["what","which"],["who","where"]];
+
 var PAIRS=[["ship","sheep"],["sit","seat"],["live","leave"],["fill","feel"],["slip","sleep"],["chip","cheap"]];
 var SENTENCE="These ships leave at six.";
 var STATEMENT=[0.86,0.92,0.88,0.78,0.66,0.52,0.40,0.28,0.20,0.16];
@@ -1038,7 +1082,10 @@ for(var i=0;i<SPINE.length;i++){
   LESSONS.push({n:i+2,title:SPINE[i][0],kicker:SPINE[i][1],colour:COLOURS[i%COLOURS.length],pattern:i%2?"yesno":"statement",sentence:"",words:[],pairs:[],built:false});
 }
 
-LESSONS[28].title="Hard endings"; LESSONS[28].kicker="-nt, -nd, -st, -kt"; LESSONS[31].title="Long words"; LESSONS[31].kicker="where the stress falls"; LESSONS[34].title="Review one"; LESSONS[34].kicker="the ten hardest pairs"; LESSONS[34].words=L35W; LESSONS[34].pairs=L35P; LESSONS[34].sentence="Is that sheep in the ship?"; LESSONS[34].pattern="yesno"; LESSONS[34].built=true;
+LESSONS[28].title="Hard endings"; LESSONS[28].kicker="-nt, -nd, -st, -kt"; LESSONS[31].title="Long words"; LESSONS[31].kicker="where the stress falls"; LESSONS[37].title="Question words"; LESSONS[37].kicker="where, when, why"; LESSONS[37].words=L38W; LESSONS[37].pairs=L38P; LESSONS[37].sentence="Where is the station?"; LESSONS[37].pattern="wh"; LESSONS[37].built=true;
+LESSONS[36].title="Opposites"; LESSONS[36].kicker="long and short"; LESSONS[36].words=L37W; LESSONS[36].pairs=L37P; LESSONS[36].sentence="Is the room big or small?"; LESSONS[36].pattern="yesno"; LESSONS[36].built=true;
+LESSONS[35].title="Silent letters"; LESSONS[35].kicker="letters you do not say"; LESSONS[35].words=L36W; LESSONS[35].pairs=L36P; LESSONS[35].sentence="I know the knife is on the table."; LESSONS[35].pattern="statement"; LESSONS[35].built=true;
+LESSONS[34].title="Review one"; LESSONS[34].kicker="the ten hardest pairs"; LESSONS[34].words=L35W; LESSONS[34].pairs=L35P; LESSONS[34].sentence="Is that sheep in the ship?"; LESSONS[34].pattern="yesno"; LESSONS[34].built=true;
 LESSONS[33].title="Numbers"; LESSONS[33].kicker="thirteen or thirty"; LESSONS[33].words=L34W; LESSONS[33].pairs=L34P; LESSONS[33].sentence="The bus leaves at thirteen thirty."; LESSONS[33].pattern="statement"; LESSONS[33].built=true;
 LESSONS[32].title="Saying -ing"; LESSONS[32].kicker="the end of the word"; LESSONS[32].words=L33W; LESSONS[32].pairs=L33P; LESSONS[32].sentence="Is she cooking and listening?"; LESSONS[32].pattern="yesno"; LESSONS[32].built=true;
 LESSONS[31].words=L32W; LESSONS[31].pairs=L32P; LESSONS[31].sentence="I remember the restaurant on the computer."; LESSONS[31].pattern="statement"; LESSONS[31].built=true;
