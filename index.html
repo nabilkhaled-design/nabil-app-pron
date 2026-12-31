@@ -1278,7 +1278,8 @@ for(var i=0;i<SPINE.length;i++){
   LESSONS.push({n:i+2,title:SPINE[i][0],kicker:SPINE[i][1],colour:COLOURS[i%COLOURS.length],pattern:i%2?"yesno":"statement",sentence:"",words:[],pairs:[],built:false});
 }
 
-LESSONS[28].title="Hard endings"; LESSONS[28].kicker="-nt, -nd, -st, -kt"; LESSONS[31].title="Long words"; LESSONS[31].kicker="where the stress falls"; LESSONS[49].title="The last review"; LESSONS[49].kicker="everything hard, in one place"; LESSONS[49].words=L50W; LESSONS[49].pairs=L50P; LESSONS[49].sentence="I speak English every day."; LESSONS[49].pattern="statement"; LESSONS[49].built=true;
+LESSONS[28].title="Hard endings"; LESSONS[28].kicker="-nt, -nd, -st, -kt"; LESSONS[31].title="Long words"; LESSONS[31].kicker="where the stress falls"; LESSONS.push({n:50,title:"The last review",kicker:"everything hard, in one place",colour:COLOURS[48%5],pattern:"statement",sentence:"I speak English every day.",words:[],pairs:[],built:false});
+LESSONS[49].title="The last review"; LESSONS[49].kicker="everything hard, in one place"; LESSONS[49].words=L50W; LESSONS[49].pairs=L50P; LESSONS[49].sentence="I speak English every day."; LESSONS[49].pattern="statement"; LESSONS[49].built=true;
 LESSONS[48].title="The list melody"; LESSONS[48].kicker="up on each, down at the end"; LESSONS[48].words=L49W; LESSONS[48].pairs=L49P; LESSONS[48].sentence="I bought bread, milk, eggs and tea."; LESSONS[48].pattern="list"; LESSONS[48].built=true;
 LESSONS[47].title="Review two"; LESSONS[47].kicker="the hardest of the last fifteen"; LESSONS[47].words=L48W; LESSONS[47].pairs=L48P; LESSONS[47].sentence="The computer is in the restaurant."; LESSONS[47].pattern="statement"; LESSONS[47].built=true;
 LESSONS[46].title="Jobs"; LESSONS[46].kicker="farmer, driver, nurse"; LESSONS[46].words=L47W; LESSONS[46].pairs=L47P; LESSONS[46].sentence="Is the driver at the hotel?"; LESSONS[46].pattern="yesno"; LESSONS[46].built=true;
