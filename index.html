@@ -355,6 +355,12 @@ stopped: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect
 cooked: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><path d="M56 116 h208 q-8 44 -104 44 q-96 0 -104 -44 Z" fill="'+C.muted+'"/><rect x="46" y="104" width="228" height="14" rx="7" fill="'+C.cream+'"/><path d="M120 92 q10 -18 0 -32 M160 92 q10 -18 0 -32 M200 92 q10 -18 0 -32" stroke="'+C.lime+'" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="160" cy="136" r="12" fill="'+C.hot+'"/>'),
 cleaned: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="150" y="30" width="14" height="70" rx="7" fill="'+C.cream+'"/><path d="M144 100 h26 l16 40 h-58 Z" fill="'+C.hot+'"/><g stroke="'+C.lime+'" stroke-width="7" stroke-linecap="round"><path d="M120 150 l-16 26"/><path d="M144 154 l-8 28"/><path d="M168 154 l8 28"/><path d="M192 150 l16 26"/></g><circle cx="220" cy="70" r="9" fill="'+C.lime+'"/><circle cx="100" cy="64" r="6" fill="'+C.lime+'"/>'),
 started: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><circle cx="160" cy="100" r="64" fill="'+C.lime+'"/><path d="M140 70 l54 30 l-54 30 Z" fill="#160E06"/><path d="M60 176 h200" stroke="'+C.hot+'" stroke-width="8" stroke-linecap="round"/>'),
+map: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><path d="M56 46 l62 -14 l84 14 l62 -14 v120 l-62 14 l-84 -14 l-62 14 Z" fill="'+C.cream+'"/><path d="M118 32 v120 M202 46 v120" stroke="'+C.muted+'" stroke-width="6"/><path d="M70 128 q34 -50 70 -26 q34 24 66 -22" stroke="'+C.lime+'" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="216" cy="76" r="12" fill="'+C.hot+'"/>'),
+key: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><circle cx="98" cy="92" r="36" fill="'+C.lime+'"/><circle cx="98" cy="92" r="15" fill="'+C.deep+'"/><rect x="128" y="82" width="120" height="20" rx="8" fill="'+C.cream+'"/><rect x="196" y="100" width="14" height="24" rx="5" fill="'+C.cream+'"/><rect x="224" y="100" width="14" height="32" rx="5" fill="'+C.cream+'"/>'),
+sky: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><rect x="0" y="0" width="320" height="180" fill="#5AA9E6" opacity="0.55"/><circle cx="228" cy="54" r="30" fill="'+C.hot+'"/><ellipse cx="110" cy="92" rx="52" ry="28" fill="'+C.cream+'"/><ellipse cx="150" cy="80" rx="34" ry="26" fill="'+C.cream+'"/><ellipse cx="212" cy="126" rx="42" ry="22" fill="'+C.cream+'" opacity="0.85"/><rect x="0" y="166" width="320" height="14" fill="'+C.lime+'"/>'),
+stone: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><path d="M74 152 q-14 -40 18 -62 q30 -22 70 -12 q40 10 48 40 q8 32 -22 42 q-60 18 -114 -8 Z" fill="'+C.muted+'"/><path d="M104 106 q22 -14 46 -8" stroke="'+C.cream+'" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="196" cy="140" r="8" fill="'+C.cream+'" opacity="0.6"/><path d="M56 172 h208" stroke="'+C.cream+'" stroke-width="7" stroke-linecap="round" opacity="0.5"/>'),
+spoon: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><ellipse cx="120" cy="70" rx="34" ry="26" fill="'+C.cream+'" transform="rotate(-30 120 70)"/><path d="M140 86 l58 58" stroke="'+C.cream+'" stroke-width="16" stroke-linecap="round"/><circle cx="228" cy="112" r="34" fill="'+C.lime+'" opacity="0.25"/><circle cx="228" cy="112" r="22" fill="'+C.lime+'" opacity="0.45"/>'),
+smile: frame('<ellipse cx="160" cy="182" rx="120" ry="8" fill="#2E2440"/><circle cx="160" cy="100" r="64" fill="'+C.lime+'"/><circle cx="138" cy="82" r="8" fill="#160E06"/><circle cx="182" cy="82" r="8" fill="#160E06"/><path d="M124 112 q36 40 72 0" stroke="#160E06" stroke-width="10" fill="none" stroke-linecap="round"/>'),
 };
 
 var WORDS=[
@@ -707,6 +713,46 @@ var L26W=[
 ];
 var L26P=[["walked","played"],["helped","opened"],["stopped","cleaned"],["cooked","started"]];
 
+var L27W=[
+ {w:"books",s:[["books","b\u028aks"]],st:0,g:"more than one book",art:"book"},
+ {w:"cups",s:[["cups","k\u028cps"]],st:0,g:"more than one cup",art:"cup"},
+ {w:"maps",s:[["maps","m\u00e6ps"]],st:0,g:"more than one map",art:"map"},
+ {w:"dogs",s:[["dogs","d\u0254\u0261z"]],st:0,g:"more than one dog",art:"dog"},
+ {w:"cars",s:[["cars","k\u0251rz"]],st:0,g:"more than one car",art:"car"},
+ {w:"keys",s:[["keys","ki\u02d0z"]],st:0,g:"more than one key",art:"key"},
+ {w:"buses",s:[["bu","b\u028c"],["ses","s\u026az"]],st:0,g:"more than one bus",art:"bus"},
+ {w:"dresses",s:[["dres","dres"],["ses","\u026az"]],st:0,g:"more than one dress",art:"dress"},
+ {w:"glasses",s:[["glas","\u0261l\u00e6s"],["ses","\u026az"]],st:0,g:"more than one glass",art:"glass"},
+ {w:"houses",s:[["hou","ha\u028a"],["ses","z\u026az"]],st:0,g:"more than one house",art:"live"}
+];
+var L27P=[["books","dogs"],["cups","cars"],["maps","keys"],["buses","houses"]];
+var L28W=[
+ {w:"sky",s:[["sky","ska\u026a"]],st:0,g:"where the sun is",art:"sky"},
+ {w:"stone",s:[["stone","sto\u028an"]],st:0,g:"a small hard rock",art:"stone"},
+ {w:"spoon",s:[["spoon","spu\u02d0n"]],st:0,g:"you eat soup with it",art:"spoon"},
+ {w:"smile",s:[["smile","sma\u026al"]],st:0,g:"a happy face",art:"smile"},
+ {w:"station",s:[["sta","ste\u026a"],["tion","\u0283\u0259n"]],st:0,g:"where trains stop",art:"station"},
+ {w:"start",s:[["start","st\u0251rt"]],st:0,g:"to begin",art:"started"}, 
+ {w:"smell",s:[["smell","smel"]],st:0,g:"you do it with your nose",art:"nose"}, 
+ {w:"swim",s:[["swim","sw\u026am"]],st:0,g:"to move in water",art:"sea"}, 
+ {w:"sleep",s:[["sleep","sli\u02d0p"]],st:0,g:"you do it at night",art:"sleep"}, 
+ {w:"small",s:[["small","sm\u0254l"]],st:0,g:"not big",art:"small"}
+];
+var L28P=[["sky","stone"],["spoon","smile"],["station","stone"],["smile","spoon"]];
+var L29W=[
+ {w:"first",s:[["first","f\u025crst"]],st:0,g:"number one",art:"star"},
+ {w:"last",s:[["last","l\u00e6st"]],st:0,g:"the one at the end",art:"back"},
+ {w:"fast",s:[["fast","f\u00e6st"]],st:0,g:"not slow",art:"slow"},
+ {w:"cost",s:[["cost","k\u0254st"]],st:0,g:"how much money",art:"price"},
+ {w:"east",s:[["east","i\u02d0st"]],st:0,g:"where the sun comes up",art:"north"},
+ {w:"west",s:[["west","west"]],st:0,g:"where the sun goes down",art:"north"},
+ {w:"want",s:[["want","w\u0251nt"]],st:0,g:"to wish for something",art:"want"},
+ {w:"front",s:[["front","fr\u028cnt"]],st:0,g:"the first part",art:"front"},
+ {w:"behind",s:[["be","b\u026a"],["hind","ha\u026and"]],st:1,g:"at the back",art:"back"},
+ {w:"desk",s:[["desk","desk"]],st:0,g:"you write at it",art:"desk"}
+];
+var L29P=[["first","last"],["fast","cost"],["east","west"],["want","front"]];
+
 var PAIRS=[["ship","sheep"],["sit","seat"],["live","leave"],["fill","feel"],["slip","sleep"],["chip","cheap"]];
 var SENTENCE="These ships leave at six.";
 var STATEMENT=[0.86,0.92,0.88,0.78,0.66,0.52,0.40,0.28,0.20,0.16];
@@ -895,6 +941,9 @@ for(var i=0;i<SPINE.length;i++){
   LESSONS.push({n:i+2,title:SPINE[i][0],kicker:SPINE[i][1],colour:COLOURS[i%COLOURS.length],pattern:i%2?"yesno":"statement",sentence:"",words:[],pairs:[],built:false});
 }
 
+LESSONS[28].title="Hard endings"; LESSONS[28].kicker="-nt, -nd, -st, -kt"; LESSONS[28].words=L29W; LESSONS[28].pairs=L29P; LESSONS[28].sentence="The last bus is fast."; LESSONS[28].pattern="statement"; LESSONS[28].built=true;
+LESSONS[27].words=L28W; LESSONS[27].pairs=L28P; LESSONS[27].sentence="The sky is clear and the stone is cold."; LESSONS[27].pattern="statement"; LESSONS[27].built=true;
+LESSONS[26].words=L27W; LESSONS[26].pairs=L27P; LESSONS[26].sentence="Are the keys on the table?"; LESSONS[26].pattern="yesno"; LESSONS[26].built=true;
 LESSONS[25].words=L26W; LESSONS[25].pairs=L26P; LESSONS[25].sentence="We walked and played in the park."; LESSONS[25].pattern="statement"; LESSONS[25].built=true;
 LESSONS[24].words=L25W; LESSONS[24].pairs=L25P; LESSONS[24].sentence="Is this glass clean?"; LESSONS[24].pattern="yesno"; LESSONS[24].built=true;
 LESSONS[23].words=L24W; LESSONS[23].pairs=L24P; LESSONS[23].sentence="I speak English every week."; LESSONS[23].pattern="statement"; LESSONS[23].built=true;
