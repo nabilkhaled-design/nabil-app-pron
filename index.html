@@ -111,6 +111,16 @@ ul.bullets b{color:var(--ink)}
 .tree{width:100%;height:auto;display:block}
 .footergap{height:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.lvl.done{background:var(--lime);border-color:var(--lime);color:#160E06}
+.lvl.next{border-color:var(--hot);color:var(--ink)}
+.lessonrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-left:none;border-right:none;border-top:none;color:var(--ink);font-family:var(--sans);text-align:left;cursor:pointer}
+.lessonrow:last-child{border-bottom:none}
+.lessonrow .num{font-family:var(--display);font-size:20px;width:34px;color:var(--muted);text-transform:uppercase}
+.lessonrow .ttl{flex:1 1 auto;font-weight:800;font-size:14.5px}
+.lessonrow .st{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lessonrow.now .num,.lessonrow.now .ttl{color:var(--hot)}
+.lessonrow.soon{opacity:.55;cursor:default}
 </style>
 </head>
 <body>
@@ -118,8 +128,7 @@ ul.bullets b{color:var(--ink)}
 <script>
 (function(){
 "use strict";
-var TOTAL_WORDS=500, TOTAL_LESSONS=50, LEVEL_COLOR="#FF6B3D";
-
+var TOTAL_WORDS=500, TOTAL_LESSONS=50;
 /* ---------- pictures ---------- */
 var C={cream:"#F7F2EA",muted:"#6A5C86",deep:"#3A2F4C",hot:"#FF6B3D",lime:"#C9F227"};
 function frame(inner){ return '<svg viewBox="0 0 320 200" role="img"><rect width="320" height="200" fill="'+C.deep+'"/>'+inner+'</svg>'; }
@@ -152,30 +161,6 @@ var PAIRS=[["ship","sheep"],["sit","seat"],["live","leave"],["fill","feel"],["sl
 var SENTENCE="These ships leave at six.";
 var STATEMENT=[0.86,0.92,0.88,0.78,0.66,0.52,0.40,0.28,0.20,0.16];
 function ipa(w){ if(w.s.length===1) return w.s[0][1]; return w.s.map(function(s,i){return (i===w.st?"\u02C8":"")+s[1];}).join("."); }
-/* ---------- storage ---------- */
-var KEY="pron-lesson1.v2", SKEY="pron-streak.v1";
-function loadP(){ try{ var p=JSON.parse(localStorage.getItem(KEY)||"null"); if(p&&Array.isArray(p.mastered)) return {mastered:p.mastered,done:!!p.done}; }catch(e){} return {mastered:[],done:false}; }
-function saveP(){ try{ localStorage.setItem(KEY,JSON.stringify(S.progress)); }catch(e){} }
-function loadStreak(){ try{ var s=JSON.parse(localStorage.getItem(SKEY)||"null"); if(s&&s.last) return s; }catch(e){} return {last:"",n:0}; }
-function saveStreak(s){ try{ localStorage.setItem(SKEY,JSON.stringify(s)); }catch(e){} }
-function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
-function bumpStreak(){
-  var s=S.streak, t=today();
-  if(s.last===t) return;
-  var y=new Date(Date.now()-86400000), ys=y.getFullYear()+"-"+("0"+(y.getMonth()+1)).slice(-2)+"-"+("0"+y.getDate()).slice(-2);
-  S.streak={last:t,n:(s.last===ys? s.n+1 : 1)};
-  saveStreak(S.streak);
-}
-
-/* ---------- state ---------- */
-var S={ screen:"home", progress:loadP(), streak:loadStreak(),
-  queue:[0,1,2,3,4,5,6,7,8,9], pos:0, streak2:0,
-  note:"", verdict:"", heard:"", listening:false,
-  echoClip:"", echoNote:"", echoBusy:false,
-  earTrial:0, earTarget:"", earAnswer:null,
-  melody:[], melodyNote:"", melodyBusy:false,
-  check:null, checkBusy:false, flash:"" };
-
 /* ---------- speech ---------- */
 var hasTTS=("speechSynthesis" in window)&&(typeof window.SpeechSynthesisUtterance==="function");
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
@@ -335,39 +320,102 @@ function normalise(points){
   }
   return out;
 }
+/* ---------- the fifty lessons ---------- */
+var SPINE=[
+ ["Bad and bed","\u00e6 against e"],["Cut and cart","\u028c against \u0251"],["Full and fool","\u028a against u\u02d0"],
+ ["Pen and pain","e against e\u026a"],["Bit and bait","\u026a against e\u026a"],["Cot and caught","\u0251 against \u0254"],
+ ["The schwa","the quiet vowel"],["Bird and bored","\u025c\u0279 against \u0254\u0279"],["Like and lake","a\u026a against e\u026a"],
+ ["Now and no","a\u028a against o\u028a"],["Boy and coin","\u0254\u026a"],["Think and sink","\u03b8 against s"],
+ ["Then and zen","\u00f0 against z"],["Thin and fin","\u03b8 against f"],["Vest and best","v against b"],
+ ["Vest and west","v against w"],["Fan and pan","f against p"],["Light and right","l against r"],
+ ["Sin and sing","n against \u014b"],["See and she","s against \u0283"],["Chair and share","t\u0283 against \u0283"],
+ ["Joke and yolk","d\u0292 against j"],["Cap and cab","final p against b"],["Bat and bad","final t against d"],
+ ["Back and bag","final k against g"],["Bus and buzz","final s against z"],["Walked and played","the -ed endings"],
+ ["Plurals","s, z and iz"],["Stop, spot, skip","s plus a consonant"],["Street, spring, scream","three consonants"],
+ ["Final clusters","-nt, -nd, -st, -kt"],["Hat and at","h against nothing"],["Yet and jet","j against d\u0292"],
+ ["The /\u0259r/ ending","teacher, doctor"],["The /\u0259l/ ending","little, table"],["Two-syllable stress","record and reCORD"],
+ ["-tion words","nation, station"],["Weak forms","a, the, of, to"],["Linking","a consonant into a vowel"],
+ ["Saying -ing","the end of the word"],["Can and can't","the negative"],["Numbers","the ones beginners mangle"],
+ ["Days and months","the hard ones"],["Long words","the vowel in the middle"],["Thank you","k plus y"],
+ ["Fast speech","gonna and wanna"],["The four melodies","one line each"],["Review one","the ten hardest pairs"]
+];
+var COLOURS=["#7C6BFF","#45C2A8","#F2B33D","#E2679B","#5AA9E6"];
+var LESSONS=[{n:1,title:"Ship or sheep",kicker:"short i / long ee",colour:"#FF6B3D",pattern:"statement",sentence:"These ships leave at six.",words:WORDS,pairs:PAIRS,built:true}];
+for(var i=0;i<SPINE.length;i++){
+  LESSONS.push({n:i+2,title:SPINE[i][0],kicker:SPINE[i][1],colour:COLOURS[i%COLOURS.length],pattern:i%2?"yesno":"statement",sentence:"",words:[],pairs:[],built:false});
+}
+
+/* ---------- state ---------- */
+var KEY="pron.v3";
+var S={screen:"home",lesson:1,data:{lessons:{},streak:{last:"",n:0}},queue:[],pos:0,streak2:0,
+  note:"",verdict:"",heard:"",listening:false,echoClip:"",echoNote:"",echoBusy:false,
+  earTrial:0,earTarget:"",earAnswer:null,melody:[],melodyNote:"",melodyBusy:false,
+  check:null,checkBusy:false};
+try{ var raw=JSON.parse(localStorage.getItem(KEY)||"null"); if(raw&&raw.lessons) S.data=raw; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S.data)); }catch(e){} }
+function L(n){ return LESSONS[n-1]; }
+function cur(){ return L(S.lesson); }
+function lp(){ var k=String(S.lesson); if(!S.data.lessons[k]) S.data.lessons[k]={m:[],done:false}; return S.data.lessons[k]; }
+function masteredIn(n){ var k=String(n); return S.data.lessons[k]?S.data.lessons[k].m.length:0; }
+function totalMastered(){ var t=0; for(var k in S.data.lessons){ if(S.data.lessons[k]&&S.data.lessons[k].m) t+=S.data.lessons[k].m.length; } return t; }
+function xp(){ return totalMastered()*10; }
+function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+function bumpStreak(){
+  var st=S.data.streak||{last:"",n:0}, t=today();
+  if(st.last===t) return;
+  var y=new Date(Date.now()-86400000), ys=y.getFullYear()+"-"+("0"+(y.getMonth()+1)).slice(-2)+"-"+("0"+y.getDate()).slice(-2);
+  S.data.streak={last:t,n:(st.last===ys?st.n+1:1)};
+  save();
+}
+
 /* ---------- views ---------- */
 var app=document.getElementById("app");
-function ring(done,total){
+function ring(done,total,colour){
   var c=113.1, off=(c*(1-(total?done/total:0))).toFixed(1);
-  return '<div class="ringwrap"><svg class="ring" viewBox="0 0 44 44" width="64" height="64"><circle class="bgc" cx="22" cy="22" r="18"/><circle class="fgc" cx="22" cy="22" r="18" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'"/></svg><div class="ringnum">'+done+'<small>/'+total+'</small></div></div>';
+  return '<div class="ringwrap"><svg class="ring" viewBox="0 0 44 44" width="64" height="64"><circle class="bgc" cx="22" cy="22" r="18"/><circle class="fgc" cx="22" cy="22" r="18" style="stroke:'+colour+'" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'"/></svg><div class="ringnum">'+done+'<small>/'+total+'</small></div></div>';
 }
 function topbar(back){
-  var xp=S.progress.mastered.length*10;
+  var l=cur();
   return '<div class="topbar">'+(back?'<button class="iconbtn" data-act="home" aria-label="Back">\u2190</button>':'')+
-    '<div class="chip"><span class="dotlvl"></span>L1<span style="color:#5C5073">·</span><span class="xp">'+xp+' XP</span></div></div>';
+    '<div class="chip"><span class="dotlvl" style="background:'+l.colour+'"></span>L'+l.n+'<span style="color:#5C5073">\u00b7</span><span class="xp">'+xp()+' XP</span></div></div>';
 }
 function wordBlock(w,withRing){
+  var l=cur();
   var o='<div class="art react" aria-hidden="true">'+ART[w.art]+'</div><div class="wordrow"><div>';
   o+='<div class="word">';
-  for(var i=0;i<w.s.length;i++) o+='<span class="syl"><span class="pip'+(i===w.st?" on":"")+'"></span><span>'+w.s[i][0]+'</span></span>';
+  for(var i=0;i<w.s.length;i++) o+='<span class="syl"><span class="pip'+(i===w.st?" on":"")+'" style="background:'+(i===w.st?l.colour:"")+'"></span><span>'+w.s[i][0]+'</span></span>';
   o+='</div><div class="ipa">/'+ipa(w)+'/</div></div>';
-  if(withRing) o+=ring(S.progress.mastered.length,WORDS.length);
+  if(withRing) o+=ring(lp().m.length,l.words.length,l.colour);
   o+='</div><div class="gloze">'+w.g+'</div>';
   return o;
 }
 function homeView(){
-  var n=S.progress.mastered.length, xp=n*10;
+  var t=totalMastered(), l=cur();
   var o=topbar(false);
-  o+='<div class="hero enter"><div class="kicker">Lesson 1 \u00b7 short i / long ee</div><h1>Ship<br><span class="thin">or sheep</span></h1>'+
-     '<p class="sub">Ten words that decide whether your English sounds clear. Say each one twice, right, and the leaf is yours.</p></div>';
-  o+='<div class="statgrid enter"><div class="stat"><div class="n">'+S.streak.n+'</div><div class="l">day streak</div></div><div class="stat"><div class="n" style="color:#C9F227">'+xp+'</div><div class="l">XP</div></div></div>';
-  o+='<div class="card enter" style="margin-top:14px"><div class="sectionlabel">Your tree \u00b7 '+n+' of 500</div>'+treeSVG(n)+
-     '<div class="bar" style="margin-top:12px"><span style="width:'+(n/500*100)+'%"></span></div>'+
+  o+='<div class="hero enter"><div class="kicker">American English \u00b7 50 lessons \u00b7 500 words</div><h1>Ship<br><span class="thin">or sheep</span></h1>'+
+     '<p class="sub">Ten words a lesson, built on the pairs that decide whether your English sounds clear. Say each one twice, right, and the leaf is yours.</p></div>';
+  o+='<div class="statgrid enter"><div class="stat"><div class="n">'+(S.data.streak?S.data.streak.n:0)+'</div><div class="l">day streak</div></div><div class="stat"><div class="n" style="color:#C9F227">'+xp()+'</div><div class="l">XP</div></div></div>';
+  o+='<div class="card enter" style="margin-top:14px"><div class="sectionlabel">Your tree \u00b7 '+t+' of 500</div>'+treeSVG(t)+
+     '<div class="bar" style="margin-top:12px"><span style="width:'+(t/500*100)+'%"></span></div>'+
      '<div class="gloze">Every word the phone understands twice in a row grows a leaf.</div></div>';
   o+='<div class="card enter"><div class="sectionlabel">Lessons</div><div class="levels">';
-  for(var i=1;i<=TOTAL_LESSONS;i++) o+='<div class="lvl'+(i===1?" open":"")+'">'+i+'</div>';
-  o+='</div><div class="gloze" style="margin-top:12px">Lesson 1 is open. The other 49 unlock as I build them, ten words each.</div></div>';
-  o+='<div class="actions"><button class="big" data-act="start">'+(n?"Keep going":"Start lesson 1")+'</button>'+
+  for(var i=1;i<=TOTAL_LESSONS;i++){
+    var done=masteredIn(i)>=10, isNow=i===l.n;
+    o+='<div class="lvl'+(done?" done":isNow?" open":"")+'">'+i+'</div>';
+  }
+  o+='</div></div>';
+  o+='<div class="card enter"><div class="sectionlabel">Your lessons</div>';
+  for(var j=0;j<LESSONS.length;j++){
+    var les=LESSONS[j], m=masteredIn(les.n), cls="lessonrow", st="";
+    if(!les.built){ cls+=" soon"; st="Soon"; }
+    else if(m>=les.words.length){ st="Done"; }
+    else if(les.n===l.n){ cls+=" now"; st=m+" of "+les.words.length; }
+    else { st="Open"; }
+    o+='<button class="'+cls+'"'+(les.built?' data-act="open" data-n="'+les.n+'"':' disabled')+'>'+
+       '<span class="num">'+les.n+'</span><span class="ttl">'+les.title+'</span><span class="st">'+st+'</span></button>';
+  }
+  o+='</div>';
+  o+='<div class="actions"><button class="big" data-act="start">'+(masteredIn(l.n)?"Keep going":"Start lesson "+l.n)+'</button>'+
      '<button class="mid" data-act="check">'+(S.checkBusy?"Checking\u2026":"Check my phone")+'</button></div>';
   if(S.check){
     o+='<ul class="check">';
@@ -376,67 +424,66 @@ function homeView(){
   }
   o+='<div class="card enter"><div class="sectionlabel">How it works</div><ul class="bullets">'+
      '<li><b>Twice in a row</b> and the word is yours. Miss it and it comes back later in the lesson.</li>'+
-     '<li><b>Echo</b> plays the American voice, then you, twice. Your ear fixes it faster than your eyes.</li>'+
-     '<li><b>Ear first.</b> Six pairs to tap before the melody, because you cannot make a sound you cannot hear.</li>'+
-     '<li><b>One line of melody</b> per lesson. A statement falls, a yes or no question rises, a wh question falls, a list rises then falls.</li></ul>'+
-     '<div class="callout"><p class="ct">What it cannot do</p><p>Listening runs on the phone\'s own speech recognition, free, no account, no key, and it needs internet. It checks that the phone understood you, not that you sound American. Offline the words still play and echo still records.</p></div></div>';
-  o+='<div class="closing">Producer: RN@2026 \u00b7 Lesson 1 of 50 \u00b7 American English</div>';
+     '<li><b>Echo</b> plays the American voice, then you, twice.</li>'+
+     '<li><b>Ear first.</b> Six pairs to tap before the melody.</li>'+
+     '<li><b>One line of melody</b> per lesson: a statement falls, a yes or no question rises, a wh question falls, a list rises then falls.</li></ul>'+
+     '<div class="callout"><p class="ct">What it cannot do</p><p>Listening runs on the phone\'s own speech recognition, free, no account, no key, and it needs internet. It checks that the phone understood you, not that you sound American.</p></div></div>';
+  o+='<div class="closing">Producer: RN@2026 \u00b7 American English \u00b7 500 words in fifty lessons</div>';
   return o;
 }
 function wordView(){
-  var id=S.queue[S.pos%S.queue.length], w=WORDS[id];
+  var l=cur(), id=S.queue[S.pos%S.queue.length], w=l.words[id], m=lp().m.length;
   var o=topbar(true);
   o+='<div class="card enter">'+wordBlock(w,true);
   o+='<div class="status '+(S.verdict||"")+'">'+(S.note||"Tap SAY IT and say the word. Two in a row and it is yours.")+'</div>';
   if(S.heard) o+='<div class="heard">Phone heard: <b>'+S.heard+'</b></div>';
   o+='</div>';
-  o+='<div class="actions dock"><button class="big'+(S.listening?" ghost":"")+'" data-act="say"'+(S.listening?" disabled":"")+'>'+(S.listening?"LISTENING\u2026":"SAY IT")+'</button>'+
+  o+='<div class="actions dock"><button class="big" style="background:'+l.colour+'" data-act="say"'+(S.listening?" disabled":"")+'>'+(S.listening?"LISTENING\u2026":"SAY IT")+'</button>'+
      '<button class="mid" data-act="hear"'+(S.listening?" disabled":"")+'>Hear it</button>'+
      '<button class="mid" data-act="echo"'+(S.listening?" disabled":"")+'>Echo</button></div>';
   return o;
 }
 function echoView(){
-  var id=S.queue[S.pos%S.queue.length], w=WORDS[id];
+  var l=cur(), id=S.queue[S.pos%S.queue.length], w=l.words[id];
   var o=topbar(true);
   o+='<div class="card enter">'+wordBlock(w,false);
   o+='<div class="gloze">Hear the American voice, then your own recording straight after it. Twice.</div>';
   o+='<div class="status">'+(S.echoNote||"Two seconds of your voice is enough.")+'</div></div>';
-  o+='<div class="actions dock"><button class="big" data-act="echo-rec"'+(S.echoBusy?" disabled":"")+'>'+(S.echoClip?"RECORD AGAIN":"RECORD ME")+'</button>'+
+  o+='<div class="actions dock"><button class="big" style="background:'+l.colour+'" data-act="echo-rec"'+(S.echoBusy?" disabled":"")+'>'+(S.echoClip?"RECORD AGAIN":"RECORD ME")+'</button>'+
      '<button class="mid" data-act="echo-hear"'+(S.echoBusy?" disabled":"")+'>Hear the word</button>'+
      '<button class="mid" data-act="echo-play"'+((S.echoBusy||!S.echoClip)?" disabled":"")+'>Play both</button></div>';
   o+='<div class="closing">Your recording stays on this phone.</div>';
   return o;
 }
 function earView(){
-  var pair=PAIRS[S.earTrial%PAIRS.length];
+  var l=cur(), pairs=l.pairs&&l.pairs.length?l.pairs:PAIRS, pair=pairs[S.earTrial%pairs.length];
   var o=topbar(true);
-  o+='<div class="hero enter"><div class="kicker">Your ear \u00b7 pair '+Math.min(S.earTrial+1,PAIRS.length)+' of '+PAIRS.length+'</div><h1>Which<br><span class="thin">one?</span></h1></div>';
+  o+='<div class="hero enter"><div class="kicker">Your ear \u00b7 pair '+Math.min(S.earTrial+1,pairs.length)+' of '+pairs.length+'</div><h1>Which<br><span class="thin">one?</span></h1></div>';
   o+='<div class="card enter"><div class="gloze" style="margin-top:0">Listen, then tap the word you heard.</div><div class="pairs">';
   for(var i=0;i<pair.length;i++){
     var w=pair[i], cls="mid";
     if(S.earAnswer!==null) cls+=(w===S.earTarget?" chosen":" dim");
-    o+='<button class="'+cls+'" data-act="ear-answer" data-word="'+w+'"'+(S.earAnswer!==null?" disabled":"")+'>'+w+'</button>';
+    o+='<button class="'+cls+'"'+(S.earAnswer!==null?' disabled':'')+' data-act="ear-answer" data-word="'+w+'">'+w+'</button>';
   }
-  o+='</div><div class="status">'+(S.earAnswer===null?"":(S.earAnswer?"Right. That is the one.":"It was \u201c"+S.earTarget+"\u201d. Listen for the long ee."))+'</div></div>';
-  o+='<div class="actions dock"><button class="big'+(S.earAnswer===null?"":"")+'" data-act="ear-next"'+(S.earAnswer===null?" disabled":"")+'>'+(S.earTrial+1>=PAIRS.length?"FINISH THE EAR":"NEXT PAIR")+'</button>'+
+  o+='</div><div class="status">'+(S.earAnswer===null?"":(S.earAnswer?"Right. That is the one.":"It was \u201c"+S.earTarget+"\u201d."))+'</div></div>';
+  o+='<div class="actions dock"><button class="big" style="background:'+l.colour+'" data-act="ear-next"'+(S.earAnswer===null?" disabled":"")+'>'+(S.earTrial+1>=pairs.length?"FINISH THE EAR":"NEXT PAIR")+'</button>'+
      '<button class="mid" data-act="ear-play" style="grid-column:1 / -1">Play it again</button></div>';
   return o;
 }
 function melodyView(){
-  var mine=S.melody;
+  var l=cur(), mine=S.melody;
   var o=topbar(true);
-  o+='<div class="hero enter"><div class="kicker">Melody \u00b7 a statement falls</div><h1>One line<br><span class="thin">one shape</span></h1></div>';
-  o+='<div class="card enter"><div class="sentence">'+SENTENCE+'</div>';
-  o+='<svg class="chart" viewBox="0 0 320 130" role="img" aria-label="Pitch over time: the shape to aim for and your own line">';
+  o+='<div class="hero enter"><div class="kicker">Melody \u00b7 '+(l.pattern==="yesno"?"a yes or no question rises":"a statement falls")+'</div><h1>One line<br><span class="thin">one shape</span></h1></div>';
+  o+='<div class="card enter"><div class="sentence">'+(l.sentence||"These ships leave at six.")+'</div>';
+  o+='<svg class="chart" viewBox="0 0 320 130" role="img" aria-label="Pitch over time">';
   for(var i=0;i<4;i++) o+='<line class="gridline" x1="10" x2="310" y1="'+(22+i*28)+'" y2="'+(22+i*28)+'"/>';
   o+='<path class="targetline" d="'+curvePath(STATEMENT,320,130,14)+'"/>';
-  if(mine.length) o+='<path class="mineline" d="'+curvePath(mine,320,130,14)+'"/>';
+  if(mine.length) o+='<path class="mineline" style="stroke:'+l.colour+'" d="'+curvePath(mine,320,130,14)+'"/>';
   o+='</svg><div class="legend"><span class="key t">The shape to aim for</span><span class="key m">Your voice</span></div>';
   o+='<div class="status">'+(S.melodyNote||"Say it after the American voice, at the same speed.")+'</div></div>';
-  o+='<div class="actions dock"><button class="big" data-act="mel-rec"'+(S.melodyBusy?" disabled":"")+'>'+(mine.length?"RECORD AGAIN":"RECORD MY LINE")+'</button>'+
+  o+='<div class="actions dock"><button class="big" style="background:'+l.colour+'" data-act="mel-rec"'+(S.melodyBusy?" disabled":"")+'>'+(mine.length?"RECORD AGAIN":"RECORD MY LINE")+'</button>'+
      '<button class="mid" data-act="mel-hear"'+(S.melodyBusy?" disabled":"")+'>Hear the line</button>'+
      '<button class="mid" data-act="home">Finish</button></div>';
-  o+='<div class="callout"><p class="ct">What this measures</p><p>The shape is the pattern itself, not a recording of the voice. Your line comes from your own microphone, so it shows the melody you made, not how American it sounds.</p></div>';
   return o;
 }
 function render(){
@@ -450,15 +497,23 @@ function render(){
   window.scrollTo(0,0);
 }
 /* ---------- actions ---------- */
-function cw(){ return WORDS[S.queue[S.pos%S.queue.length]]; }
+function cw(){ var l=cur(); return l.words[S.queue[S.pos%S.queue.length]]; }
 function startEar(){
-  var p=PAIRS[S.earTrial%PAIRS.length];
+  var l=cur(), pairs=l.pairs&&l.pairs.length?l.pairs:PAIRS, p=pairs[S.earTrial%pairs.length];
   S.earTarget=Math.random()<0.5?p[0]:p[1]; S.earAnswer=null;
   speak(S.earTarget,0.8); render();
 }
+function openLesson(n){
+  var l=L(n); if(!l.built) return;
+  S.lesson=n; S.queue=l.words.map(function(_,i){return i;}); S.streak2=0; S.note=""; S.verdict=""; S.heard="";
+  var first=-1;
+  for(var i=0;i<l.words.length;i++){ if(lp().m.indexOf(i)===-1){ first=i; break; } }
+  if(first===-1){ S.screen="ear"; S.earTrial=0; return startEar(); }
+  S.pos=first; S.screen="word"; render();
+}
 function sayIt(){
   if(S.listening) return;
-  var w=cw(), id=S.queue[S.pos%S.queue.length];
+  var l=cur(), w=cw(), id=S.queue[S.pos%S.queue.length];
   S.listening=true; S.verdict=""; S.heard=""; S.note="Listening\u2026 say it now."; render();
   listenOnce().then(function(r){
     S.listening=false;
@@ -467,11 +522,12 @@ function sayIt(){
     if(matches(r.transcript,w.w)){
       S.verdict="right"; S.streak2++;
       if(S.streak2>=2){
-        if(S.progress.mastered.indexOf(id)===-1) S.progress.mastered=S.progress.mastered.concat([id]);
-        S.progress.done=S.progress.mastered.length>=WORDS.length;
-        saveP(); bumpStreak();
+        var p=lp();
+        if(p.m.indexOf(id)===-1){ p.m=p.m.concat([id]); }
+        p.done=p.m.length>=l.words.length;
+        save(); bumpStreak();
         S.streak2=0; S.verdict=""; S.heard="";
-        if(S.progress.mastered.length>=WORDS.length){ S.screen="ear"; S.earTrial=0; return startEar(); }
+        if(p.m.length>=l.words.length){ S.screen="ear"; S.earTrial=0; return startEar(); }
         S.note="\u201c"+w.w+"\u201d is yours. Two in a row."; S.pos++; render();
         setTimeout(function(){ if(S.screen==="word"){ S.note=""; render(); } },1100);
         return;
@@ -486,7 +542,7 @@ function sayIt(){
 function checkPhone(){
   S.checkBusy=true; render();
   var out=[];
-  out.push({k:"Voice out",ok:hasTTS&&enVoices().length>0,v:hasTTS?(enVoices().length?enVoices().length+" American voices":"No American voice listed yet. Tap again in a second."):"This browser cannot speak. Use Chrome."});
+  out.push({k:"Voice out",ok:hasTTS&&enVoices().length>0,v:hasTTS?(enVoices().length?enVoices().length+" American voices":"No American voice listed yet."):"This browser cannot speak. Use Chrome."});
   out.push({k:"Listening",ok:!!SR,v:SR?"Speech recognition is ready":"No speech recognition. Use Chrome on Android."});
   if(hasMic){
     navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
@@ -502,13 +558,8 @@ function checkPhone(){
 app.addEventListener("click",function(e){
   var el=e.target.closest("[data-act]"); if(!el) return;
   var a=el.getAttribute("data-act");
-  if(a==="start"){
-    var first=-1;
-    for(var i=0;i<WORDS.length;i++){ if(S.progress.mastered.indexOf(i)===-1){ first=i; break; } }
-    S.queue=WORDS.map(function(_,k){return k;}); S.streak2=0; S.note=""; S.verdict=""; S.heard="";
-    if(first===-1){ S.screen="ear"; S.earTrial=0; return startEar(); }
-    S.pos=first; S.screen="word"; return render();
-  }
+  if(a==="start") return openLesson(cur().n);
+  if(a==="open") return openLesson(parseInt(el.getAttribute("data-n"),10));
   if(a==="home"){ S.screen="home"; S.note=""; S.verdict=""; S.heard=""; return render(); }
   if(a==="hear") return speak(cw().w,0.8);
   if(a==="say") return sayIt();
@@ -535,8 +586,12 @@ app.addEventListener("click",function(e){
   }
   if(a==="ear-play") return speak(S.earTarget,0.8);
   if(a==="ear-answer"){ if(S.earAnswer!==null) return; S.earAnswer=(el.getAttribute("data-word")===S.earTarget); return render(); }
-  if(a==="ear-next"){ if(S.earTrial+1>=PAIRS.length){ S.screen="melody"; return render(); } S.earTrial++; return startEar(); }
-  if(a==="mel-hear") return speak(SENTENCE,0.8);
+  if(a==="ear-next"){
+    var l=cur(), pairs=l.pairs&&l.pairs.length?l.pairs:PAIRS;
+    if(S.earTrial+1>=pairs.length){ S.screen="melody"; return render(); }
+    S.earTrial++; return startEar();
+  }
+  if(a==="mel-hear") return speak(cur().sentence||"These ships leave at six.",0.8);
   if(a==="mel-rec"){
     S.melodyBusy=true; S.melodyNote="Recording for four seconds\u2026"; render();
     record(4000).then(function(c){
@@ -553,7 +608,7 @@ app.addEventListener("click",function(e){
   if(a==="check") return checkPhone();
 });
 var HASH=(location.hash||"").replace("#","");
-if(HASH==="word"||HASH==="echo"||HASH==="ear"||HASH==="melody"){ S.screen=HASH; }
+if(HASH==="word"||HASH==="echo"||HASH==="ear"||HASH==="melody"){ S.lesson=1; S.queue=WORDS.map(function(_,i){return i;}); S.screen=HASH; }
 if(hasTTS){ try{ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged=function(){ window.speechSynthesis.getVoices(); }; }catch(e){} }
 render();
 })();
